@@ -47,6 +47,25 @@ export function changes(s) {
   };
 }
 
+/** 바로 앞 관측과 비교한 증감률. 날짜 간격이 제각각이라 하루 평균(복리) 증감률을 함께 낸다. */
+export function growth(s) {
+  return s.map((p, i) => {
+    const base = s[i - 1];
+    if (!base || p.value === null || !(base.value > 0)) return { ...p, base: null };
+    const days = daysBetween(base.date, p.date);
+    return { ...p, base, days, pct: (p.value / base.value - 1) * 100, perDay: ((p.value / base.value) ** (1 / days) - 1) * 100 };
+  });
+}
+
+/** 두 앱의 값이 모두 있는 첫날부터 마지막 날까지, 같은 기간의 성장률. */
+export function sharedGrowth(a, b) {
+  const dates = a.filter((p) => p.value > 0 && at(b, p.date)?.value > 0).map((p) => p.date);
+  if (dates.length < 2) return null;
+  const [from, to] = [dates[0], dates[dates.length - 1]];
+  const of = (s) => growth([at(s, from), at(s, to)])[1];
+  return { from, to, a: of(a), b: of(b) };
+}
+
 /** 같은 날짜가 있는 값만 나눈다. */
 export function ratio(a, b) {
   return a.flatMap((p) => {

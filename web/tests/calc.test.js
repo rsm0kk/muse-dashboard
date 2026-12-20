@@ -106,3 +106,16 @@ test('출처 상태를 구분한다', () => {
 test('CSV 는 쉼표와 따옴표를 보존한다', () => {
   assert.equal(toCsv(['a', 'b'], [['1,2', '말"'], [null, 3]]), '\uFEFFa,b\r\n"1,2","말"""\r\n,3\r\n');
 });
+
+test('성장률은 앞 관측과의 간격을 세고, 같은 기간끼리 비교한다', async () => {
+  const { growth, sharedGrowth } = await import('../src/calc.js');
+  const a = [{ date: '2026-12-01', value: 100 }, { date: '2026-12-03', value: 121 }, { date: '2026-12-04', value: 242 }];
+  const g = growth(a);
+  assert.equal(g[0].base, null);
+  assert.equal(g[1].days, 2);
+  assert.ok(Math.abs(g[1].pct - 21) < 1e-9 && Math.abs(g[1].perDay - 10) < 1e-9);
+  const b = [{ date: '2026-12-03', value: 50 }, { date: '2026-12-04', value: 75 }, { date: '2026-12-05', value: 500 }];
+  const s = sharedGrowth(a, b);
+  assert.deepEqual([s.from, s.to, s.a.pct, s.b.pct], ['2026-12-03', '2026-12-04', 100, 50]);
+  assert.equal(sharedGrowth(a, b.slice(0, 1)), null);
+});

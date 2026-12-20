@@ -9,6 +9,9 @@ const charts = new Map();
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 export const shortDate = (d) => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
 
+/** 반올림돼 보도된 값 앞에 붙인다. */
+export const approx = (note) => (/[만천] 단위/.test(note ?? '') ? '약 ' : '');
+
 export function destroyCharts() {
   charts.forEach((c) => c.destroy());
   charts.clear();
@@ -102,17 +105,17 @@ function options({ unit, labels, tick, tooltipLabel, tooltipFooter, y = {}, titl
 }
 
 /** items: [{name, color, points}]. 결측일은 null 이라 선이 이어지지 않는다. */
-export function lineChart(id, { days, items, unit, format, source, events = [], y, weekly = false }) {
+export function lineChart(id, { days, items, unit, format, source, events = [], y, weekly = '', bridge = false }) {
   const canvas = document.getElementById(id);
   if (!canvas) return;
   const placed = items.map((s) => ({ ...s, cells: onCalendar(s.points, days) }));
   const dense = days.length > 45;
   const config = options({
     unit, y, labels: days, tick: (v) => format(v, true),
-    title: (i) => `${days[i]}${weekly ? ' 시작 주' : ''}`,
+    title: (i) => `${days[i]}${weekly}`,
     tooltipLabel: (c) => {
       const p = placed[c.datasetIndex].cells[c.dataIndex];
-      return p ? ` ${placed[c.datasetIndex].name}  ${format(p.value)}` : '';
+      return p ? ` ${placed[c.datasetIndex].name}  ${approx(p.note)}${format(p.value)}` : '';
     },
     tooltipFooter: () => `출처 ${source}`,
   });
@@ -125,7 +128,9 @@ export function lineChart(id, { days, items, unit, format, source, events = [], 
     data: {
       labels: days.map(shortDate),
       datasets: placed.map((s) => ({
-        label: s.name, data: s.cells.map((p) => p?.value ?? null), spanGaps: false,
+        label: s.name, data: s.cells.map((p) => p?.value ?? null), spanGaps: bridge,
+        // 관측이 빠진 구간을 이을 때는 점선으로 그려 실제 값이 아님을 드러낸다.
+        segment: bridge ? { borderDash: (c) => (c.p0.skip || c.p1.skip ? [5, 5] : undefined) } : undefined,
         borderColor: css(s.color), backgroundColor: css(s.color), borderWidth: 2, tension: 0, clip: false,
         pointRadius: dense ? 3 : 4, pointHoverRadius: 6, pointBorderColor: css('--panel'), pointBorderWidth: 1.5,
       })),

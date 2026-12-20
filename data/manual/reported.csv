@@ -1,6 +1,20 @@
 topic,metric,subject,country,period,period_date,value,unit,publisher,source_url,note
 users,월간 이용자(MAU),피클,kr,2026년 10월,2026-10-31,34226,명,모바일인덱스,https://www.mt.co.kr/tech/2026/12/03/2026120308580272538,
 users,월간 이용자(MAU),피클,kr,2026년 11월,2026-11-30,576559,명,모바일인덱스,https://www.mt.co.kr/tech/2026/12/03/2026120308580272538,
+users,주간 이용자(WAU),피클,kr,10.26~11.1,2026-11-01,23000,명,와이즈앱·리테일,https://aimatters.co.kr/news-report/64777/,천 단위로 보도된 값
+users,주간 이용자(WAU),피클,kr,11.2~11.8,2026-11-08,98000,명,와이즈앱·리테일,https://aimatters.co.kr/news-report/64777/,천 단위로 보도된 값
+users,주간 이용자(WAU),피클,kr,11.9~11.15,2026-11-15,170000,명,와이즈앱·리테일,https://aimatters.co.kr/news-report/64777/,만 단위로 보도된 값
+users,주간 이용자(WAU),피클,kr,11.16~11.22,2026-11-22,530000,명,와이즈앱·리테일,https://aimatters.co.kr/news-report/64777/,만 단위로 보도된 값
+users,주간 이용자(WAU),피클,kr,11.23~11.29,2026-11-29,830000,명,와이즈앱·리테일,https://aimatters.co.kr/news-report/64777/,만 단위로 보도된 값
+users,주간 이용자(WAU),피클,kr,10.26~11.1,2026-11-01,37886,명,모바일인덱스,https://zdnet.co.kr/view/?no=20261124161846,
+users,주간 이용자(WAU),피클,kr,11.9~11.15,2026-11-15,198368,명,모바일인덱스,http://www.kconsumers.com/news/articleView.html?idxno=12604,다음 주(28만6996명)와 비교한 전주 값으로 보도
+users,주간 이용자(WAU),피클,kr,11.16~11.22,2026-11-22,286996,명,모바일인덱스,https://zdnet.co.kr/view/?no=20261124161846,
+users,주간 신규 설치,피클,kr,11.2~11.8,2026-11-08,67583,건,모바일인덱스,https://zdnet.co.kr/view/?no=20261124161846,
+users,주간 신규 설치,피클,kr,11.9~11.15,2026-11-15,129394,건,모바일인덱스,https://zdnet.co.kr/view/?no=20261124161846,
+users,주간 신규 설치,피클,kr,11.16~11.22,2026-11-22,139504,건,모바일인덱스,https://zdnet.co.kr/view/?no=20261124161846,
+users,신규 설치,피클,kr,2026년 10월,2026-10-31,28887,건,모바일인덱스,https://www.asiatime.co.kr/article/20261203500093,
+users,하루 이용자(DAU),피클,kr,11.23,2026-11-23,168236,명,모바일인덱스,http://www.kconsumers.com/news/articleView.html?idxno=12604,와이즈앱·리테일은 같은 날을 약 42만 명으로 추정
+users,하루 이용자(DAU),뮤즈,kr,출시 일주일 뒤,2026-12-20,624534,명,와이즈앱·리테일,https://www.sedaily.com/article/20128895,날짜 없이 '일주일 만에'로 보도돼 일별 그래프에는 넣지 않음. 기준일은 기사 게재일
 users,주간 이용자(WAU),피클,kr,11.23~11.29,2026-11-29,402453,명,모바일인덱스,https://www.mt.co.kr/tech/2026/12/03/2026120308580272538,
 users,주간 이용자(WAU),피클,kr,11.30~12.6,2026-12-06,1170000,명,와이즈앱·리테일,https://zdnet.co.kr/view?no=20261211212619,만 단위로 보도된 값
 users,주간 평균 하루 이용자,피클,kr,11.9~11.15,2026-11-15,121885,명,와이즈앱·리테일,https://zdnet.co.kr/view?no=20261214153550,

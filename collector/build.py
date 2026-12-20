@@ -101,7 +101,7 @@ def build(include_private: bool | None = None) -> Path:
     rows, errors, tables = gather(cfg, include_private)
     if errors:
         raise SystemExit("데이터 검증 실패\n" + "\n".join(errors[:40]))
-    config = {k: cfg[k] for k in ("apps", "agent_apps", "order_agents", "verticals", "countries", "events", "shopping_events",
+    config = {k: cfg[k] for k in ("apps", "agent_apps", "order_agents", "verticals", "countries", "pickle_launch", "events", "shopping_events",
                                    "payment_open", "ad_status")}
     config |= {"search_groups": cfg["naver"]["groups"], "intent_groups": cfg["naver"]["intent_groups"],
                "ages": cfg["naver"]["ages"], "genders": cfg["naver"]["genders"]}

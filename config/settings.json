@@ -77,6 +77,7 @@
     "ads": {"label": "뮤즈 광고 집계", "public": true, "max_age_days": 35},
     "recommendations": {"label": "고정 질문 표본 추천률", "public": true, "max_age_days": 14}
   },
+  "pickle_launch": {"date": "2026-10-14", "title": "피클 국내 시범 출시", "url": "https://www.newsis.com/view/NISX20261203_0003894015"},
   "events": [
     {"date": "2026-12-10", "title": "뮤즈 한국 출시", "url": "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/"},
     {"date": "2026-12-15", "title": "카카오페이 결제 제휴 발표", "url": "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/"}

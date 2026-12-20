@@ -1,12 +1,12 @@
 import './style.css';
 import {
-  addDays, ageMix, changes, dailyTotals, latest, latestSet, rangeDays, rankChange, ratio, recommendationRates, series, sourceState, toCsv,
+  addDays, ageMix, at, changes, dailyTotals, growth, latest, latestSet, rangeDays, rankChange, ratio, recommendationRates, series, sharedGrowth, sourceState, toCsv,
   weeklyCross,
 } from './calc.js';
-import { destroyCharts, lineChart, shortDate } from './charts.js';
+import { approx, destroyCharts, lineChart, shortDate } from './charts.js';
 
 const view = document.getElementById('view');
-const TABS = { home: '국내 이용', shopping: '쇼핑·결제', ads: '광고', global: '해외', status: '데이터 상태' };
+const TABS = { home: '국내 이용', growth: '이용자 성장', shopping: '쇼핑·결제', ads: '광고', global: '해외', status: '데이터 상태' };
 const COLORS = { muse: '--muse', pickle: '--pickle', muse_pay: '--series-3', muse_shopping: '--muse', pickle_shopping: '--pickle', muse_ads: '--series-4', all_agents: '--ink-2', chatgpt: '--series-3', grok: '--series-4', instinct: '--series-5' };
 const PLATFORMS = { 'ios+android': 'iOS+Android', ios: 'iOS', android: 'Android', naver: '네이버 검색' };
 const STATUS = { observed: '관측', off_chart: '차트 밖', not_listed: '스토어 미등록' };
@@ -156,7 +156,7 @@ const entityName = (id) => [...data.config.search_groups, ...data.config.intent_
 
 function observationTable(id, rows, days) {
   const inRange = rows.filter((o) => o.period_date >= days[0] && o.period_date <= days[days.length - 1]);
-  const shown = (o) => (o.value === undefined ? rankText({ value: null, status: o.status, sample: o.sample_size }) : num(Number(o.value), Number.isInteger(Number(o.value)) ? 0 : 2));
+  const shown = (o) => (o.value === undefined ? rankText({ value: null, status: o.status, sample: o.sample_size }) : approx(o.note) + num(Number(o.value), Number.isInteger(Number(o.value)) ? 0 : 2));
   return table(id, '날짜별 원래 숫자', [
     ['날짜', (o) => o.period_date],
     ['지표', (o) => metricName(o.metric)],
@@ -332,6 +332,83 @@ function drawRank(id, country, days) {
   });
 }
 
+// ---------- 이용자 성장 ----------
+
+const signed = (v) => `${v > 0 ? '+' : ''}${num(v, 1)}%`;
+const coloured = (v, text = signed(v)) => `<span class="${v > 0 ? 'up' : v < 0 ? 'down' : 'flat'}">${text}</span>`;
+
+/** 일별 표의 증감률 칸. 하루 간격이 아니면 며칠 만의 변화인지와 하루 평균을 함께 적는다. */
+function growthCell(p) {
+  if (!p) return '';
+  if (!p.base) return '첫 관측';
+  const about = approx(p.note) || approx(p.base.note);
+  return p.days === 1 ? `${about}${coloured(p.pct)} 전일 대비` : `${about}${coloured(p.pct)} ${p.days}일 전 대비, 하루 평균 ${signed(p.perDay)}`;
+}
+
+/** 조사기관·지표·앱이 같은 값끼리 이어 성장률을 붙인다. */
+function reportedGrowth(metrics) {
+  const groups = new Map();
+  reported('users').filter((r) => r.country === 'kr' && metrics.includes(r.metric)).forEach((r) => {
+    const key = [r.metric, r.subject, r.publisher].join('|');
+    groups.set(key, [...(groups.get(key) ?? []), { ...r, date: r.period_date, value: Number(r.value) }]);
+  });
+  return [...groups.values()].flatMap((list) => growth(list.sort((a, b) => a.date.localeCompare(b.date))));
+}
+
+const growthTable = (id, title, metrics, note) => table(id, title, [
+  ['기간', (r) => r.date, (r) => esc(r.period)], ['앱', (r) => r.subject, (r) => `${dot(r.subject === '뮤즈' ? 'muse' : 'pickle')}${esc(r.subject)}`],
+  ['지표', (r) => r.metric], ['조사기관', (r) => r.publisher, (r) => link(r.source_url, r.publisher)],
+  ['값', (r) => r.value, (r) => `<b>${approx(r.note)}${num(r.value)}${r.unit}</b>`, 'n'],
+  ['직전 발표 대비(%)', (r) => r.pct ?? '', (r) => (r.base ? `${approx(r.note) || approx(r.base.note)}${coloured(r.pct)} (${esc(r.base.period)})` : '첫 발표')],
+  ['참고', (r) => r.note, null, 'long'], ['출처 링크', (r) => r.source_url, () => '', 'csv-only'],
+], reportedGrowth(metrics), { sort: { column: 0, direction: -1 }, note });
+
+function growthView() {
+  const { option, muse = [], pickle = [] } = dauFor('kr');
+  const launch = data.config.pickle_launch;
+  const events = [launch, ...data.config.events];
+  const days = rangeDays(data.today, 'all', launch.date);
+  const daily = { muse: growth(muse), pickle: growth(pickle) };
+  const same = sharedGrowth(pickle, muse);
+  const dates = [...new Set([...pickle, ...muse].map((p) => p.date))];
+  const share = ratio(muse, pickle);
+  const weekly = reportedGrowth(['주간 이용자(WAU)']).filter((r) => r.subject === '피클');
+  const firms = [...new Set(weekly.map((r) => r.publisher))].map((name, i) => ({ id: name, name, color: i ? '--series-3' : '--pickle', points: weekly.filter((r) => r.publisher === name) }));
+  const wise = latest(weekly.filter((r) => r.publisher === '와이즈앱·리테일'));
+  const installs = ['피클', '뮤즈'].map((name) => ({ name, r: figure('설치자', name) }));
+  const weeks = weekly.length ? rangeDays(weekly.map((r) => r.date).sort().at(-1), 'all', weekly.map((r) => r.date).sort()[0]).filter((_, i) => i % 7 === 0) : [];
+  const label = option?.label ?? '';
+  const first = pickle[0];
+
+  const cards = [
+    card('같은 기간 하루 이용자 성장률', same
+      ? `<div class="pair">${[['pickle', same.a], ['muse', same.b]].map(([id, g]) => `<div><h4>${dot(id)}${appName(id)}</h4><p class="value small">${signed(g.pct)}</p><ul><li>하루 평균 ${signed(g.perDay)}</li><li>${num(g.base.value)} → ${num(g.value)}명</li></ul></div>`).join('')}</div>` : empty('비교할 수 없음', '두 앱의 날짜가 같은 값이 2일 이상 필요합니다.'),
+    same ? `${shortDate(same.from)}~${shortDate(same.to)} · ${esc(label)}` : ''),
+    card(`${dot('pickle')}피클 주간 이용자`, wise ? `${value(`${approx(wise.note)}${num(wise.value)}`, '명')}<ul><li>${esc(wise.period)}</li><li>직전 주 대비 ${wise.base ? coloured(wise.pct) : '관측 없음'}</li></ul>` : empty('관측 없음', ''), wise ? link(wise.source_url, wise.publisher) : ''),
+    card('누적 설치자', `<div class="pair">${installs.map(({ name, r }) => `<div><h4>${dot(name === '뮤즈' ? 'muse' : 'pickle')}${name}</h4>${r ? `<p class="value small">${approx(r.note)}${num(Number(r.value) / 10000)}<span>만 명</span></p><ul><li>${esc(r.period)} 기준</li></ul>` : ''}</div>`).join('')}</div>`, installs[0].r ? link(installs[0].r.source_url, installs[0].r.publisher) : ''),
+  ];
+
+  const html = `<p class="notice"><b>두 앱 모두 이용자 수를 직접 공개하지 않습니다.</b> 조사기관이 표본으로 추정한 값 중 기사에 실린 날짜만 모았습니다. 조사기관마다 같은 날의 값이 두 배 넘게 차이 나므로 성장률은 같은 기관의 값끼리만 계산합니다.</p>
+    <div class="cards">${cards.join('')}</div>
+    ${panel('하루 이용자, 피클 출시 이후', first ? `${esc(label)}. 피클은 ${shortDate(launch.date)} 출시 뒤 ${shortDate(first.date)}부터 발표된 값이 있습니다. 점선은 발표되지 않은 날을 건너뛴 구간입니다.` : '', option ? legend(['pickle', 'muse'].map((id) => ({ id, name: appName(id) }))) + canvas('c-growth', '피클과 뮤즈 하루 이용자 추이') + eventList(days, events) : empty('관측 없음', ''))}
+    ${table('growth-daily', '일별 이용자와 성장률', [
+    ['날짜', (d) => d],
+    ...['pickle', 'muse'].flatMap((id) => [
+      [`${appName(id)} 이용자`, (d) => at(daily[id], d)?.value ?? '', (d) => { const p = at(daily[id], d); return p ? `<b>${approx(p.note)}${num(p.value)}명</b>` : ''; }, 'n'],
+      [`${appName(id)} 증감률(%)`, (d) => at(daily[id], d)?.pct ?? '', (d) => growthCell(at(daily[id], d))],
+    ]),
+    ['뮤즈÷피클(%)', (d) => at(share, d)?.value ?? '', (d) => { const p = at(share, d); return p ? `${num(p.value, 1)}%` : ''; }, 'n'],
+    ['출처', (d) => (at(pickle, d) ?? at(muse, d)).url, (d) => link((at(pickle, d) ?? at(muse, d)).url, '기사')],
+  ], dates, { sort: { column: 0, direction: -1 }, note: '앞서 발표된 날과 비교한 값입니다. 간격이 하루가 아니면 하루 평균 성장률을 함께 적었습니다.' })}
+    ${panel('피클 주간 이용자', '한 주 동안 한 번이라도 쓴 사람입니다. 뮤즈의 국내 주간 이용자는 아직 발표되지 않았습니다.', firms.length ? `<p class="legend">${firms.map((f) => `<span><i class="dot" style="background:var(${f.color})"></i>${esc(f.name)}</span>`).join('')}</p>${canvas('c-weekly', '피클 주간 이용자 추이')}` : empty('관측 없음', ''))}
+    ${growthTable('growth-weekly', '주별 이용자와 신규 설치', ['주간 이용자(WAU)', '주간 평균 하루 이용자', '주간 신규 설치'], '괄호 안은 비교한 기간입니다. 이름을 누르면 정렬됩니다.')}
+    ${growthTable('growth-installs', '설치자와 월별 수치', ['설치자', '신규 설치', '월간 이용자(MAU)'], '설치자는 앱이 깔린 스마트폰 이용자의 누적 추정치이고, 신규 설치는 그 달에 새로 설치된 건수입니다.')}`;
+  return [html, () => {
+    if (option) lineChart('c-growth', { days, unit: '명', format: people, source: label, events, bridge: true, y: { beginAtZero: true }, items: [['pickle', pickle], ['muse', muse]].map(([id, points]) => ({ name: appName(id), color: COLORS[id], points })) });
+    if (firms.length) lineChart('c-weekly', { days: weeks, weekly: '로 끝난 주', unit: '명', format: people, source: '각 조사기관', bridge: true, y: { beginAtZero: true }, items: firms });
+  }];
+}
+
 // ---------- 글로벌 ----------
 
 function global() {
@@ -492,8 +569,8 @@ function shopping() {
     const weeks = (list) => list[0].points.map((p) => p.date);
     const common = { source: 'Forter', y: { beginAtZero: true } };
     lineChart('c-orders-index', { ...common, days, unit: '배', format: (v, axis) => (axis ? num(v) : `${num(v, 2)}배`), events: data.config.shopping_events, items: items(orders) });
-    lineChart('c-order-share', { ...common, days: weeks(shares), weekly: true, unit: '%', format: (v, axis) => `${num(v, axis ? 0 : 1)}%`, items: items(shares) });
-    lineChart('c-order-value', { ...common, days: weeks(amounts), weekly: true, unit: '달러', format: (v, axis) => (axis ? num(v) : dollars(v)), items: items(amounts) });
+    lineChart('c-order-share', { ...common, days: weeks(shares), weekly: ' 시작 주', unit: '%', format: (v, axis) => `${num(v, axis ? 0 : 1)}%`, items: items(shares) });
+    lineChart('c-order-value', { ...common, days: weeks(amounts), weekly: ' 시작 주', unit: '달러', format: (v, axis) => (axis ? num(v) : dollars(v)), items: items(amounts) });
   }];
 }
 
@@ -588,7 +665,7 @@ function status() {
 
 // ---------- 실행 ----------
 
-const VIEWS = { home, shopping, ads, global, status };
+const VIEWS = { home, growth: growthView, shopping, ads, global, status };
 
 function render() {
   destroyCharts();

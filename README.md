@@ -47,7 +47,7 @@ npm run dev --prefix web
 
 | 파일 | 내용 |
 |---|---|
-| `dau_public.csv` | 기사에서 확인한 DAU. 날짜와 원문 링크 필수, 반올림된 값은 넣지 않음 |
+| `dau_public.csv` | 기사에서 확인한 DAU. 날짜와 원문 링크 필수. 만 단위로만 보도된 값은 `note`에 `만 단위로 보도된 값`이라고 적으면 화면에 '약'이 붙음 |
 | `reported.csv` | 기사와 공식 발표의 수치. `topic`은 `users`, `shopping`, `ads` 중 하나. 조사기관과 원문 링크 필수 |
 | `payments.csv` | 주문·정산 데이터에서 뮤즈 채널로 표시된 결제만. `channel`은 `muse` |
 | `ads.csv` | 뮤즈 지면으로 구분된 광고만. `placement`는 `muse`로 시작 |
