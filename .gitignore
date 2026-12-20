@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+data/private/
+data/status.json
+web/public/data/
+node_modules/
+web/dist/
+__pycache__/
+.pytest_cache/

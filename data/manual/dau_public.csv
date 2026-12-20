@@ -1,0 +1,12 @@
+entity,country,platform,period_date,value,source,source_url,note
+muse,kr,ios+android,2026-12-10,270043,wiseapp_public,https://it.chosun.com/news/articleViewAmp.html?idxno=3000000003295,
+muse,kr,ios+android,2026-12-11,428970,wiseapp_public,https://www.digitaltoday.co.kr/news/articleView.html?idxno=722443,
+muse,kr,ios+android,2026-12-12,454305,wiseapp_public,https://www.digitaltoday.co.kr/news/articleView.html?idxno=722443,
+muse,kr,ios+android,2026-12-13,464303,wiseapp_public,https://www.digitaltoday.co.kr/news/articleView.html?idxno=722443,
+muse,kr,ios+android,2026-12-14,540219,wiseapp_public,https://www.g-enews.com/article/IT-Science/2026/12/20261216212645439031a5c2dd38_1,
+muse,kr,ios+android,2026-12-15,576829,wiseapp_public,https://www.yna.co.kr/view/AKR20261216147000017,
+pickle,kr,ios+android,2026-11-02,60896,wiseapp_public,https://www.digitaltoday.co.kr/news/articleView.html?idxno=722443,
+pickle,kr,ios+android,2026-12-01,507707,wiseapp_public,https://www.g-enews.com/article/IT-Science/2026/12/20261216212645439031a5c2dd38_1,
+pickle,kr,ios+android,2026-12-10,979226,wiseapp_public,https://it.chosun.com/news/articleViewAmp.html?idxno=3000000003295,
+pickle,kr,ios+android,2026-12-13,1207587,wiseapp_public,https://www.digitaltoday.co.kr/news/articleView.html?idxno=722443,
+pickle,kr,ios+android,2026-12-15,1504543,wiseapp_public,https://www.yna.co.kr/view/AKR20261216147000017,

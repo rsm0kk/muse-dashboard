@@ -1,0 +1,100 @@
+name: 대시보드 갱신
+
+on:
+  schedule:
+    - cron: '20 22 * * *' # 한국시간 매일 07:20
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: update-dashboard
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # 관측 이력 커밋
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: 설치
+        run: |
+          pip install -r requirements.txt
+          npm ci --prefix web
+
+      - name: 테스트
+        run: |
+          python -m pytest -q
+          npm test --prefix web
+
+      # 출처 하나가 실패해도 기존 이력으로 계속 진행하고, 실패는 화면의 데이터 상태에 남는다.
+      # 유료 Similarweb 은 공개 저장소에 원본이 남지 않도록 여기서 실행하지 않는다.
+      - name: 수집
+        env:
+          NAVER_API_HUB_CLIENT_ID: ${{ secrets.NAVER_API_HUB_CLIENT_ID }}
+          NAVER_API_HUB_CLIENT_SECRET: ${{ secrets.NAVER_API_HUB_CLIENT_SECRET }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python -m collector collect --only apple_rss naver_trend opendart
+
+      - name: 데이터 검증
+        run: python -m collector validate
+
+      - name: 바뀐 이력 커밋
+        run: |
+          git add data/observations
+          if git diff --cached --quiet; then
+            echo "바뀐 데이터 없음"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "데이터 갱신 $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase
+          git push
+
+      - name: 화면 빌드
+        run: |
+          python -m collector build
+          npm run build --prefix web
+
+      - name: 공개 검사
+        env:
+          NAVER_API_HUB_CLIENT_ID: ${{ secrets.NAVER_API_HUB_CLIENT_ID }}
+          NAVER_API_HUB_CLIENT_SECRET: ${{ secrets.NAVER_API_HUB_CLIENT_SECRET }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python -m collector check-public web/dist
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
