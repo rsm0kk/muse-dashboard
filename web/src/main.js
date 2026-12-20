@@ -1,6 +1,6 @@
 import './style.css';
 import {
-  addDays, ageMix, changes, dailyTotals, latest, rangeDays, rankChange, ratio, recommendationRates, series, sourceState, toCsv,
+  addDays, ageMix, changes, dailyTotals, latest, latestSet, rangeDays, rankChange, ratio, recommendationRates, series, sourceState, toCsv,
   weeklyCross,
 } from './calc.js';
 import { destroyCharts, lineChart, shortDate } from './charts.js';
@@ -197,7 +197,7 @@ function home() {
     : cross.points.length ? `7일 평균 비율 ${num(latest(cross.points).value, 1)}%` : '7일 평균 비교: 두 앱의 연속 7일 관측이 아직 없음';
   const ranks = data.config.apps.map((a) => ({ a, s: rankSeries(a.id, 'kr') }));
   const reviews = data.config.apps.map((a) => ({ a, s: reviewSeries(a.id, 'kr') }));
-  const mix = ageMix(data.tables.reported, '피클', '2026년 11월');
+  const mix = ageMix(data.tables.reported, '피클');
 
   const cards = [
     dauCard('muse', muse), dauCard('pickle', pickle),
@@ -297,8 +297,9 @@ function reportedTable(id, title, rows, note) {
 
 function usersPanel(mix) {
   const rows = reported('users').filter((r) => r.country === 'kr' && (state.app === 'all' || r.subject === appName(state.app)));
-  const age = mix && state.app !== 'muse' ? panel('피클 이용자 연령대', '2026년 11월 월간 이용자 57만 6,559명 기준, 모바일인덱스. 뮤즈의 연령 구성은 아직 공개되지 않았습니다.',
-    `${bars(mix, '--pickle', '월간 이용자 중 비중')}<p class="foot">보도된 20대 이용자 수, 20·30대 비중, 20~40대 비중에서 계산했습니다. ${link(figure('20·30대 비중').source_url, '한국경제')} · ${link(figure('20~40대 비중').source_url, '머니투데이')}</p>`) : '';
+  const source = (metric) => data.tables.reported.find((r) => r.metric === metric && r.subject === '피클' && r.period === mix.period && r.publisher === mix.publisher);
+  const age = mix && state.app !== 'muse' ? panel('피클 이용자 연령대', `${esc(mix.period)} 월간 이용자 ${num(Number(source('월간 이용자(MAU)').value))}명 기준, ${esc(mix.publisher)}.`,
+    `${bars(mix.rows, '--pickle', '월간 이용자 중 비중')}<p class="foot">보도된 20대 이용자 수, 20·30대 비중, 20~40대 비중에서 계산했습니다. ${link(source('20·30대 비중').source_url, '20·30대 비중 기사')} · ${link(source('20~40대 비중').source_url, '20~40대 비중 기사')}</p>`) : '';
   return age + reportedTable('users', '국내 이용자 수치', rows, '기사에 실린 조사 결과입니다. 조사기관마다 표본이 달라 같은 날의 값도 두 배 가까이 차이 납니다. 같은 기관끼리만 비교하세요.');
 }
 
@@ -373,7 +374,7 @@ function intentChart(ids, title, note) {
 function shopping() {
   const open = data.config.payment_open;
   const [chart, draw] = intentChart(['muse_shopping', 'muse_pay', 'pickle_shopping'], '쇼핑·결제 검색 관심도', '국내 네이버 검색. 쇼핑·결제·광고 검색어 묶음 중 가장 높은 날을 100으로 둔 값이라 앱 이름 검색 지수와는 비교할 수 없습니다.');
-  const orders = reported('shopping').filter((r) => r.metric === 'AI 에이전트 주문 점유율');
+  const orders = latestSet(data.tables.reported, 'AI 에이전트 주문 점유율');
   const { recommended, paid } = inputPanels();
   const html = `<p class="notice"><b>국내 결제 건수와 거래액은 아직 공개된 적이 없습니다.</b> ${esc(open.date ? `카카오페이 결제 개방일 ${open.date}` : open.note)} ${link(open.url, '공식 발표')}</p>
     <div class="cards">
@@ -383,7 +384,7 @@ function shopping() {
     </div>
     <div class="filters">${rangeChips()}</div>
     ${chart}
-    ${panel('AI 에이전트가 낸 주문의 점유율', '해외, 11월 22일로 끝난 주. 한 조사기관의 거래 데이터이며 산출 방법은 공개되지 않았습니다.', `${bars(orders.map((r) => ({ name: r.subject, value: Number(r.value), color: r.subject === '뮤즈' ? '--muse' : '--ink-3' })), '--muse', '주문 건수 기준')}<p class="foot">${link(orders[0]?.source_url, 'Forter · CNBC 보도 인용')}</p>`)}
+    ${panel('AI 에이전트가 낸 주문의 점유율', `${regionName(orders[0]?.country)}, ${esc(orders[0]?.period)}. 한 조사기관의 거래 자료이며 전체 시장을 조사한 값이 아닙니다.`, `${bars(orders.map((r) => ({ name: r.subject, value: Number(r.value), color: r.subject === '뮤즈' ? '--muse' : '--ink-3' })), '--muse', '주문 건수 기준')}<p class="foot">${link(orders[0]?.source_url, orders[0]?.publisher)}</p>`)}
     ${reportedTable('shopping', '쇼핑·결제 수치', reported('shopping'), '기사와 공식 발표에 실린 값입니다. 모두 해외 수치입니다.')}
     ${paid}${recommended}${inputChartPanels('payments')}`;
   return [html, () => { draw(); drawInputCharts('payments'); }];
@@ -392,9 +393,10 @@ function shopping() {
 function ads() {
   const status = data.config.ad_status;
   const [chart, draw] = intentChart(['muse_ads'], '뮤즈 광고 검색 관심도', '국내 네이버 검색. 쇼핑·결제·광고 검색어 묶음 중 가장 높은 날을 100으로 둔 값입니다.');
-  const of = (metric) => reported('ads').filter((r) => r.metric === metric).map((r) => ({ name: r.subject, value: Number(r.value), url: r.source_url }));
+  const of = (metric) => latestSet(data.tables.reported, metric).map((r) => ({ name: r.subject, value: Number(r.value), url: r.source_url }));
   const routes = of('다운로드 유입 경로');
   const spend = of('메타 자사 광고비 비중(2026년)');
+  const [route, cost] = ['다운로드 유입 경로', '메타 자사 광고비 비중(2026년)'].map((m) => latestSet(data.tables.reported, m)[0]);
   const paidShare = routes.filter((r) => r.name.includes('광고')).reduce((sum, r) => sum + r.value, 0);
   const rest = 100 - routes.reduce((sum, r) => sum + r.value, 0);
   const share = reported('ads').filter((r) => r.metric === '메타 자사 광고비 중 뮤즈 비중').sort((a, b) => a.period_date.localeCompare(b.period_date));
@@ -403,12 +405,12 @@ function ads() {
   const html = `<p class="notice"><b>${esc(status.text)}</b> (${status.date} ${link(status.url, '보도')}) ${esc(status.test)} ${link(status.test_url, '시험 내용')}</p>
     <div class="cards">
       ${figureCard('메타 자사 광고비 중 뮤즈', now, share.length > 1 ? `${esc(share[0].period)} ${num(Number(share[0].value))}%` : '')}
-      ${card('뮤즈 다운로드 중 광고 유입', `${value(num(paidShare), '%')}<ul><li>전 세계 · 출시 3개월</li><li>${routes.filter((r) => r.name.includes('광고')).map((r) => `${r.name} ${num(r.value)}%`).join(', ')}</li></ul>`, link(routes[0]?.url, '센서타워'))}
+      ${card('뮤즈 다운로드 중 광고 유입', `${value(num(paidShare), '%')}<ul><li>${regionName(route?.country)} · ${esc(route?.period)}</li><li>${routes.filter((r) => r.name.includes('광고')).map((r) => `${r.name} ${num(r.value)}%`).join(', ')}</li></ul>`, link(route?.source_url, route?.publisher))}
       ${figureCard('뮤즈 광고 중 메타 지면 노출', figure('뮤즈 광고 중 메타 지면 노출 비중'), '인스타그램·페이스북 등 자사 지면')}
     </div>
     <div class="two">
-      ${panel('뮤즈 다운로드 유입 경로', '전 세계, 출시 3개월. 센서타워 추정.', bars([...routes, { name: '나머지(계산)', value: rest }], '--muse', '다운로드 중 비중'))}
-      ${panel('메타가 자사 서비스를 알리는 데 쓴 광고비', '2026년 누적 비중. 센서타워 추정.', bars(spend.map((r) => ({ ...r, color: r.name === '뮤즈' ? '--muse' : '--ink-3' })), '--muse', '메타 자사 광고비 중 비중'))}
+      ${panel('뮤즈 다운로드 유입 경로', `${regionName(route?.country)}, ${esc(route?.period)}. ${esc(route?.publisher)} 추정.`, bars([...routes, { name: '나머지(계산)', value: rest }], '--muse', '다운로드 중 비중'))}
+      ${panel('메타가 자사 서비스를 알리는 데 쓴 광고비', `${esc(cost?.period)} 비중. ${esc(cost?.publisher)} 추정.`, bars(spend.map((r) => ({ ...r, color: r.name === '뮤즈' ? '--muse' : '--ink-3' })), '--muse', '메타 자사 광고비 중 비중'))}
     </div>
     ${reportedTable('ads-reported', '광고 수치', reported('ads'), '메타가 뮤즈를 알리려고 쓴 광고입니다. 광고주가 뮤즈 안에 집행한 광고가 아닙니다.')}
     <div class="filters">${rangeChips()}</div>

@@ -130,8 +130,24 @@ export function dailyTotals(rows, field) {
   return [...totals].map(([date, value]) => ({ date, value })).sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/** 피클 이용자 연령 구성. 보도된 비중끼리 빼서 만들며, 하나라도 없으면 계산하지 않는다. */
-export function ageMix(reported, subject, period) {
+/** 비중 그래프에 쓸 가장 최근 조사 한 벌. 기간, 조사기관, 지역이 같은 행만 묶어 서로 다른 주나 기관이 섞이지 않게 한다. */
+export function latestSet(reported, metric) {
+  const rows = reported.filter((r) => r.metric === metric);
+  const top = rows.reduce((a, b) => (!a || b.period_date > a.period_date ? b : a), null);
+  return top ? rows.filter((r) => ['period', 'period_date', 'publisher', 'country'].every((k) => r[k] === top[k])) : [];
+}
+
+/** 이용자 연령 구성. 보도된 비중끼리 빼서 만들며, 네 값이 모두 있는 가장 최근 기간만 쓴다. */
+export function ageMix(reported, subject) {
+  const dates = reported.filter((r) => r.subject === subject && r.metric === '20대 이용자').sort((a, b) => b.period_date.localeCompare(a.period_date));
+  for (const { period, publisher } of dates) {
+    const rows = ageMixFor(reported.filter((r) => r.publisher === publisher), subject, period);
+    if (rows) return { period, publisher, rows };
+  }
+  return null;
+}
+
+function ageMixFor(reported, subject, period) {
   const get = (metric) => {
     const r = reported.find((x) => x.metric === metric && x.subject === subject && x.period === period);
     return r ? Number(r.value) : null;

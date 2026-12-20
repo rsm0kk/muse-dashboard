@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  addDays, ageMix, changes, dailyTotals, onCalendar, rangeDays, rankChange, ratio, recommendationRates, series, sourceState, toCsv,
+  addDays, ageMix, changes, dailyTotals, latestSet, onCalendar, rangeDays, rankChange, ratio, recommendationRates, series, sourceState, toCsv,
   weeklyCross,
 } from '../src/calc.js';
 
@@ -79,11 +79,20 @@ test('입력 집계는 같은 날짜끼리만 더하고 빈 날을 만들지 않
 });
 
 test('연령 구성은 합이 100이고 자료가 하나라도 없으면 만들지 않는다', () => {
-  const row = (metric, value) => ({ metric, subject: '가', period: '11월', value: String(value) });
+  const row = (metric, value) => ({ metric, subject: '가', period: '11월', period_date: '2026-11-30', publisher: '기관', value: String(value) });
   const rows = [row('월간 이용자(MAU)', 1000), row('20대 이용자', 300), row('20·30대 비중', 60), row('20~40대 비중', 85)];
-  assert.deepEqual(ageMix(rows, '가', '11월').map((r) => r.value), [30, 30, 25, 15]);
-  assert.equal(ageMix(rows.slice(1), '가', '11월'), null);
-  assert.equal(ageMix(rows, '나', '11월'), null);
+  assert.deepEqual(ageMix(rows, '가').rows.map((r) => r.value), [30, 30, 25, 15]);
+  assert.equal(ageMix(rows.slice(1), '가'), null);
+  // 새 달 자료가 일부만 있으면 다 갖춰진 지난달을 그대로 쓴다
+  assert.equal(ageMix([...rows, { ...rows[1], period: '12월', period_date: '2026-12-31' }], '가').period, '11월');
+  assert.equal(ageMix(rows, '나'), null);
+});
+
+test('비중 그래프는 가장 최근 조사 한 벌만 쓰고 주차를 섞지 않는다', () => {
+  const row = (subject, period_date, publisher = '기관') => ({ metric: '점유율', subject, period: period_date, period_date, publisher, country: 'us' });
+  const rows = [row('가', '2026-11-22'), row('나', '2026-11-22'), row('가', '2026-11-29'), row('나', '2026-11-29', '다른 기관')];
+  assert.deepEqual(latestSet(rows, '점유율'), [rows[2]]);
+  assert.deepEqual(latestSet(rows, '없는 지표'), []);
 });
 
 test('출처 상태를 구분한다', () => {
