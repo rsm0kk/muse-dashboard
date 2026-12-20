@@ -501,24 +501,18 @@ function ads() {
   const status = data.config.ad_status;
   const [chart, draw] = intentChart(['muse_ads'], '뮤즈 광고 검색 관심도', '국내 네이버 검색. 쇼핑·결제·광고 검색어 묶음 중 가장 높은 날을 100으로 둔 값입니다.');
   const of = (metric) => latestSet(data.tables.reported, metric).map((r) => ({ name: r.subject, value: Number(r.value), url: r.source_url }));
-  const routes = of('다운로드 유입 경로');
   const spend = of('메타 자사 광고비 비중(2026년)');
-  const [route, cost] = ['다운로드 유입 경로', '메타 자사 광고비 비중(2026년)'].map((m) => latestSet(data.tables.reported, m)[0]);
-  const paidShare = routes.filter((r) => r.name.includes('광고')).reduce((sum, r) => sum + r.value, 0);
-  const rest = 100 - routes.reduce((sum, r) => sum + r.value, 0);
+  const cost = latestSet(data.tables.reported, '메타 자사 광고비 비중(2026년)')[0];
   const share = reported('ads').filter((r) => r.metric === '메타 자사 광고비 중 뮤즈 비중').sort((a, b) => a.period_date.localeCompare(b.period_date));
   const now = latest(share);
   const { ad } = inputPanels();
   const html = `<p class="notice"><b>${esc(status.text)}</b> (${status.date} ${link(status.url, '보도')}) ${esc(status.test)} ${link(status.test_url, '시험 내용')}</p>
     <div class="cards">
       ${figureCard('메타 자사 광고비 중 뮤즈', now, share.length > 1 ? `${esc(share[0].period)} ${num(Number(share[0].value))}%` : '')}
-      ${card('뮤즈 다운로드 중 광고 유입', `${value(num(paidShare), '%')}<ul><li>${regionName(route?.country)} · ${esc(route?.period)}</li><li>${routes.filter((r) => r.name.includes('광고')).map((r) => `${r.name} ${num(r.value)}%`).join(', ')}</li></ul>`, link(route?.source_url, route?.publisher))}
+      ${figureCard('올해 전체 광고비 중 뮤즈', figure('메타 자사 광고비 비중(2026년)', '뮤즈'))}
       ${figureCard('뮤즈 광고 중 메타 지면 노출', figure('뮤즈 광고 중 메타 지면 노출 비중'), '인스타그램·페이스북 등 자사 지면')}
     </div>
-    <div class="two">
-      ${panel('뮤즈 다운로드 유입 경로', `${regionName(route?.country)}, ${esc(route?.period)}. ${esc(route?.publisher)} 추정.`, bars([...routes, { name: '나머지(계산)', value: rest }], '--muse', '다운로드 중 비중'))}
-      ${panel('메타가 자사 서비스를 알리는 데 쓴 광고비', `${esc(cost?.period)} 비중. ${esc(cost?.publisher)} 추정.`, bars(spend.map((r) => ({ ...r, color: r.name === '뮤즈' ? '--muse' : '--ink-3' })), '--muse', '메타 자사 광고비 중 비중'))}
-    </div>
+    ${panel('메타가 자사 서비스를 알리는 데 쓴 광고비', `${esc(cost?.period)} 비중. ${esc(cost?.publisher)} 추정.`, bars(spend.map((r) => ({ ...r, color: r.name === '뮤즈' ? '--muse' : '--ink-3' })), '--muse', '메타 자사 광고비 중 비중'))}
     ${reportedTable('ads-reported', '광고 수치', reported('ads'), '메타가 뮤즈를 알리려고 쓴 광고입니다. 광고주가 뮤즈 안에 집행한 광고가 아닙니다.')}
     <div class="filters">${rangeChips()}</div>
     ${chart}

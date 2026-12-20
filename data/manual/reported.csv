@@ -22,22 +22,18 @@ users,설치 1일 뒤 재방문율,뮤즈,us,9월 설치자,2026-09-30,73,%,센�
 users,설치 7일 뒤 재방문율,뮤즈,us,9월 설치자,2026-09-30,30,%,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,
 users,설치 14일 뒤 재방문율,뮤즈,us,9월 설치자,2026-09-30,23,%,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,
 users,하루 이용자(DAU),뮤즈,us,10.16,2026-10-16,2500000,명,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,
-users,하루 이용자(DAU),뮤즈,ww,12.8로 끝난 주,2026-12-08,6900000,명,센서타워,https://www.kentertechhub.com/meta-muse-growth/,전주와 같은 수준
 users,누적 다운로드,뮤즈,ww,출시~10.17,2026-10-17,10900000,건,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,미국 비중 94%
-users,누적 다운로드,뮤즈,ww,출시 3개월,2026-12-14,35200000,건,센서타워,https://www.kentertechhub.com/meta-muse-growth/,기준일은 기사 게재일
+users,누적 다운로드,뮤즈,ww,9.8~12.14,2026-12-14,43000000,건,센서타워,https://ppc.land/metas-muse-leans-on-paid-ads-for-64-of-downloads-as-growth-slows/,12월 17일 수정 보고서 재인용. 백만 단위 반올림
 shopping,주간 이용자 중 쇼핑 이용 비중,뮤즈,해외,10.21 발표,2026-10-21,25,% 이상,메타,https://finance.biggo.com/news/11861deb-150d-44c4-86f6-be6ffd96eb34,미국·캐나다 서비스 기간의 발표
 shopping,평균 주문 금액,뮤즈,해외,10.21 발표,2026-10-21,200,달러 이상,메타,https://finance.biggo.com/news/11861deb-150d-44c4-86f6-be6ffd96eb34,여행 예약 포함
-shopping,앱 안 결제 순매출(누적),뮤즈,ww,9월 이후,2026-12-14,3100000,달러,센서타워,https://www.kentertechhub.com/meta-muse-growth/,유료 요금제 등 앱 안 결제. 쇼핑 거래액이 아님
+shopping,앱 안 결제 순매출(누적),뮤즈,ww,9.8~12.14,2026-12-14,4000000,달러,센서타워,https://ppc.land/metas-muse-leans-on-paid-ads-for-64-of-downloads-as-growth-slows/,12월 17일 수정 보고서 재인용. 반올림 값. 쇼핑 거래액이 아님
 ads,메타 자사 광고비 중 뮤즈 비중,뮤즈,해외,2026년 10월,2026-10-20,39,%,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,메타가 뮤즈를 알리는 데 쓴 비용
-ads,메타 자사 광고비 중 뮤즈 비중,뮤즈,해외,2026년 4분기,2026-12-14,41,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,기사 게재일까지의 집계
-ads,메타 자사 광고비 비중(2026년),인스타그램,해외,2026년 누적,2026-12-14,23.7,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
-ads,메타 자사 광고비 비중(2026년),페이스북,해외,2026년 누적,2026-12-14,23.0,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
-ads,메타 자사 광고비 비중(2026년),뮤즈,해외,2026년 누적,2026-12-14,16.2,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
-ads,메타 자사 광고비 비중(2026년),왓츠앱,해외,2026년 누적,2026-12-14,11.7,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
-ads,다운로드 유입 경로,디스플레이 광고,ww,출시 3개월,2026-12-14,49,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
-ads,다운로드 유입 경로,자연 유입,ww,출시 3개월,2026-12-14,22,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
-ads,다운로드 유입 경로,검색 광고,ww,출시 3개월,2026-12-14,15,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
-ads,뮤즈 광고 중 메타 지면 노출 비중,뮤즈,해외,2026년 누적,2026-12-14,51,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
+ads,메타 자사 광고비 중 뮤즈 비중,뮤즈,해외,2026년 4분기,2026-12-14,41,%,센서타워,https://ppc.land/metas-muse-leans-on-paid-ads-for-64-of-downloads-as-growth-slows/,센서타워 12월 17일 수정 보고서 인용. 메타가 뮤즈를 알리는 데 쓴 비용
+ads,메타 자사 광고비 비중(2026년),인스타그램,해외,2026년 누적,2026-12-14,23.7,%,센서타워,https://ppc.land/metas-muse-leans-on-paid-ads-for-64-of-downloads-as-growth-slows/,센서타워 12월 17일 수정 보고서 인용
+ads,메타 자사 광고비 비중(2026년),페이스북,해외,2026년 누적,2026-12-14,23.0,%,센서타워,https://ppc.land/metas-muse-leans-on-paid-ads-for-64-of-downloads-as-growth-slows/,센서타워 12월 17일 수정 보고서 인용
+ads,메타 자사 광고비 비중(2026년),뮤즈,해외,2026년 누적,2026-12-14,16.2,%,센서타워,https://ppc.land/metas-muse-leans-on-paid-ads-for-64-of-downloads-as-growth-slows/,센서타워 12월 17일 수정 보고서 인용
+ads,메타 자사 광고비 비중(2026년),왓츠앱,해외,2026년 누적,2026-12-14,11.7,%,센서타워,https://ppc.land/metas-muse-leans-on-paid-ads-for-64-of-downloads-as-growth-slows/,센서타워 12월 17일 수정 보고서 인용
+ads,뮤즈 광고 중 메타 지면 노출 비중,뮤즈,해외,2026년 누적,2026-12-14,51,%,센서타워,https://ppc.land/metas-muse-leans-on-paid-ads-for-64-of-downloads-as-growth-slows/,센서타워 12월 17일 수정 보고서 인용
 shopping,건당 주문 금액 비교,에이전트 주문,ww,2026년 연말 성수기,2026-12-19,223,달러,Forter,https://ai.forter.com/agentic-bfcm,Forter 고객사 거래. 업종 구성이 달라 같은 상품의 가격 비교가 아님. 기준일은 페이지 갱신일
 shopping,건당 주문 금액 비교,직접 구매,ww,2026년 연말 성수기,2026-12-19,99,달러,Forter,https://ai.forter.com/agentic-bfcm,Forter 고객사 거래. 업종 구성이 달라 같은 상품의 가격 비교가 아님. 기준일은 페이지 갱신일
 shopping,AI 유입 방문의 우위,구매 전환율,us,2026 사이버먼데이,2026-11-30,72,% 높음,어도비,https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record,AI 링크로 들어온 방문을 그 밖의 방문(소셜·이메일·유료 검색 등)과 비교
