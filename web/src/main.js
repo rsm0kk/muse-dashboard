@@ -1,26 +1,24 @@
 import './style.css';
 import {
-  addDays, at, changes, dailyTotals, latest, quarters, rangeDays, rankChange, ratio, recommendationRates, sensitivity, series,
-  sourceState, toCsv, weeklyCross,
+  addDays, ageMix, changes, dailyTotals, latest, rangeDays, rankChange, ratio, recommendationRates, series, sourceState, toCsv,
+  weeklyCross,
 } from './calc.js';
-import { barChart, destroyCharts, lineChart, shortDate } from './charts.js';
+import { destroyCharts, lineChart, shortDate } from './charts.js';
 
 const view = document.getElementById('view');
-const TABS = { home: '국내', global: '글로벌', company: '쇼핑·실적', status: '데이터 상태' };
-const COLORS = { muse: '--muse', pickle: '--pickle', muse_pay: '--series-3', muse_shopping: '--series-4' };
-const PLATFORMS = { 'ios+android': 'iOS+Android', ios: 'iOS', android: 'Android', CFS: '연결', OFS: '별도', naver: '네이버 검색' };
-const STATUS = { observed: '관측', derived: '계산값', comparative: '비교표시 값', off_chart: '차트 밖', not_listed: '스토어 미등록' };
-const state = { tab: 'home', range: '30', app: 'all', country: 'us', dau: null, company: 'kakaopay' };
+const TABS = { home: '국내 이용', shopping: '쇼핑·결제', ads: '광고', global: '해외', status: '데이터 상태' };
+const COLORS = { muse: '--muse', pickle: '--pickle', muse_pay: '--series-3', muse_shopping: '--muse', pickle_shopping: '--pickle', muse_ads: '--series-4' };
+const PLATFORMS = { 'ios+android': 'iOS+Android', ios: 'iOS', android: 'Android', naver: '네이버 검색' };
+const STATUS = { observed: '관측', off_chart: '차트 밖', not_listed: '스토어 미등록' };
+const state = { tab: 'home', range: '30', app: 'all', country: 'us', dau: null };
 let data;
 let tables = {};
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const num = (v, digits = 0) => v.toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const eok = (v) => v / 1e8;
-const eokDigits = (v) => (Math.abs(eok(v)) < 1000 ? 1 : 0);
 const link = (url, text) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text));
 const appName = (id) => data.config.apps.find((a) => a.id === id)?.name ?? id;
-const companyName = (id) => data.config.companies.find((c) => c.id === id)?.name ?? id;
 const countryName = (code) => (code === 'ww' ? '전 세계' : data.config.countries.find((c) => c.code === code)?.name ?? code);
 const sourceOf = (id) => data.sources.find((s) => s.id === id);
 const today = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
@@ -70,6 +68,9 @@ function rankLines(s) {
 
 const rankSeries = (app, country) => series(data.observations, { metric: 'app_store_rank', entity: app, country });
 const searchSeries = (group, metric = 'search_index') => series(data.observations, { metric, entity: group });
+const reviewSeries = (app, country) => series(data.observations, { metric: 'review_count', entity: app, country });
+const reported = (topic) => data.tables.reported.filter((r) => r.topic === topic);
+const figure = (metric, subject) => data.tables.reported.filter((r) => r.metric === metric && (!subject || r.subject === subject)).sort((a, b) => b.period_date.localeCompare(a.period_date))[0];
 
 /** DAU 는 공급사와 OS 범위가 같은 것끼리만 묶는다. */
 function dauOptions(country) {
@@ -148,9 +149,9 @@ function tableHtml(id) {
   return `<table><thead><tr>${head}</tr></thead><tbody>${body || `<tr><td colspan="${columns.length}">선택한 기간에 관측값이 없습니다.</td></tr>`}</tbody></table>`;
 }
 
-const METRICS = { dau: 'DAU', wau: 'WAU', mau: 'MAU', app_store_rank: 'App Store 무료 순위', search_index: '상대 검색 지수', ratio: '뮤즈÷피클 DAU' };
-const metricName = (m) => METRICS[m] ?? (m.startsWith('search_index_age_') ? `상대 검색 지수 ${data.config.ages.find((a) => m.endsWith(a.id))?.name}` : m);
-const entityName = (id) => data.config.search_groups.find((g) => g.id === id)?.name ?? appName(id);
+const METRICS = { dau: 'DAU', wau: 'WAU', mau: 'MAU', app_store_rank: 'App Store 무료 순위', search_index: '상대 검색 지수', search_intent: '쇼핑·결제·광고 검색 지수', review_count: '누적 평가 수', review_average: '평균 평점', installs_floor: '설치 구간 하한', ratio: '뮤즈÷피클 DAU' };
+const metricName = (m) => METRICS[m] ?? m;
+const entityName = (id) => [...data.config.search_groups, ...data.config.intent_groups].find((g) => g.id === id)?.name ?? appName(id);
 
 function observationTable(id, rows, days) {
   const inRange = rows.filter((o) => o.period_date >= days[0] && o.period_date <= days[days.length - 1]);
@@ -181,7 +182,7 @@ function home() {
   const searchState = sourceState(sourceOf('naver_trend'), today());
   const searches = data.config.search_groups.map((g) => ({ ...g, points: searchSeries(g.id) })).filter((g) => g.points.length);
   const shownSearch = searches.filter((g) => state.app === 'all' || g.id.startsWith(state.app));
-  const all = data.observations.filter((o) => o.country === 'kr' && ['dau', 'app_store_rank', 'search_index'].includes(o.metric)
+  const all = data.observations.filter((o) => o.country === 'kr' && ['dau', 'app_store_rank', 'search_index', 'review_count'].includes(o.metric)
     && (o.metric !== 'dau' || `${o.source}|${o.platform}` === option?.id) && (state.app === 'all' || o.entity.startsWith(state.app)));
   const days = rangeDays(data.today, state.range, all.map((o) => o.period_date).sort()[0]);
 
@@ -195,7 +196,8 @@ function home() {
   const crossText = cross.crossed ? `7일 평균 첫 추월 ${cross.crossed}`
     : cross.points.length ? `7일 평균 비율 ${num(latest(cross.points).value, 1)}%` : '7일 평균 비교: 두 앱의 연속 7일 관측이 아직 없음';
   const ranks = data.config.apps.map((a) => ({ a, s: rankSeries(a.id, 'kr') }));
-  const lastDates = data.sources.filter((s) => ['apple_rss', 'wiseapp_public', 'naver_trend', 'opendart'].includes(s.id));
+  const reviews = data.config.apps.map((a) => ({ a, s: reviewSeries(a.id, 'kr') }));
+  const mix = ageMix(data.tables.reported, '피클', '2026년 11월');
 
   const cards = [
     dauCard('muse', muse), dauCard('pickle', pickle),
@@ -208,7 +210,8 @@ function home() {
       ? `<div class="pair">${searches.filter((g) => ['muse', 'pickle'].includes(g.id)).map((g) => `<div><h4>${dot(g.id)}${g.name}</h4>${value(num(latest(g.points).value, 1), '지수', true)}<ul>${deltaLines(g.points, (v) => `${num(v, 1)}지수포인트`)}</ul></div>`).join('')}</div>`
       : empty(searchState, '네이버 API 키를 등록하면 다음 수집부터 채워집니다.'),
     searches.length ? `${latest(searches[0].points).date} · ${link(latest(searches[0].points).url, '네이버 검색어 트렌드')}` : ''),
-    card('마지막 관측일', `<dl>${lastDates.map((s) => `<dt>${esc(s.label)}</dt><dd>${s.last_period || sourceState(s, today())}</dd>`).join('')}</dl>`),
+    card('한국 App Store 누적 평가 수', `<div class="pair">${reviews.map(({ a, s }) => `<div><h4>${dot(a.id)}${a.name}</h4>${s.length ? value(num(latest(s).value), '개', true) : ''}<ul>${deltaLines(s, (v) => `${num(v)}개`)}</ul></div>`).join('')}</div>`,
+      latest(reviews[0].s) ? `${latest(reviews[0].s).date} · ${link(latest(reviews[0].s).url, 'Apple 조회 API')}` : ''),
   ];
 
   const html = `<div class="filters">${rangeChips()}${appSelect()}${options.length ? select('dau', 'DAU 출처', options.map((o) => [o.id, o.label]), option.id) : ''}</div>
@@ -218,10 +221,16 @@ function home() {
       ${panel('뮤즈÷피클 DAU 비율', '두 앱의 관측일이 같은 날만 계산합니다.', canvas('c-ratio', '뮤즈 나누기 피클 비율'))}
       ${panel('한국 App Store 무료 순위', '1위가 위쪽입니다. 첫 수집일부터 쌓입니다.', legend(apps()) + canvas('c-rank', '한국 App Store 순위 추이'))}
     </div>
+    ${usersPanel(mix)}
+    <div class="two">
+      ${panel('한국 App Store 평가 수', '누적 값입니다. 하루에 늘어난 만큼이 새 이용자의 반응입니다.', legend(apps()) + canvas('c-review-ios', '한국 App Store 누적 평가 수'))}
+      ${panel('Google Play 평가 수', `전 세계 합계입니다. 설치 구간은 ${apps().map((a) => `${a.name} ${installText(a.id)}`).join(', ')}입니다.`, legend(apps()) + canvas('c-review-play', 'Google Play 전 세계 누적 평가 수'))}
+    </div>
     ${panel('네이버 검색 관심도', '상대 검색 지수(최고값=100). 검색량이나 이용자 수가 아닙니다.', shownSearch.length
       ? legend(shownSearch) + canvas('c-search', '네이버 상대 검색 지수 추이')
       : empty(searchState, '<code>NAVER_API_HUB_CLIENT_ID</code>, <code>NAVER_API_HUB_CLIENT_SECRET</code>이 필요합니다.'))}
-    ${agePanel(shownSearch)}
+    ${splitPanel('성별 검색 관심도', data.config.genders, 'gender', shownSearch, '성별마다')}
+    ${splitPanel('연령대별 검색 관심도', data.config.ages, 'age', shownSearch, '연령대마다')}
     ${observationTable('home', all, days)}`;
 
   return [html, () => {
@@ -236,20 +245,61 @@ function home() {
     if (shownSearch.length) {
       const draw = (id, groups) => lineChart(id, { days, unit: '지수 (최고값=100)', format: (v, axis) => num(v, axis ? 0 : 1), source: '네이버 검색어 트렌드', y: { min: 0, max: 100 }, items: groups.map((g) => ({ name: g.name, color: COLORS[g.id], points: g.points })) });
       draw('c-search', shownSearch);
-      ageGroups(shownSearch).forEach((a) => draw(`c-age-${a.id}`, a.groups));
+      [['gender', data.config.genders], ['age', data.config.ages]].forEach(([kind, parts]) => splitGroups(shownSearch, kind, parts).forEach((p) => draw(`c-${kind}-${p.id}`, p.groups)));
     }
+    drawReviews('c-review-ios', 'kr', 'App Store', days);
+    drawReviews('c-review-play', 'ww', 'Google Play', days);
   }];
 }
 
-const ageGroups = (groups) => data.config.ages
-  .map((a) => ({ ...a, groups: groups.map((g) => ({ ...g, points: searchSeries(g.id, `search_index_age_${a.id}`) })).filter((g) => g.points.length) }))
-  .filter((a) => a.groups.length);
+const splitGroups = (groups, kind, parts) => parts
+  .map((p) => ({ ...p, groups: groups.map((g) => ({ ...g, points: searchSeries(g.id, `search_index_${kind}_${p.id}`) })).filter((g) => g.points.length) }))
+  .filter((p) => p.groups.length);
 
-function agePanel(groups) {
-  const ages = ageGroups(groups);
-  if (!ages.length) return '';
-  return panel('연령대별 검색 관심도 추이', '연령대마다 따로 최고값을 100으로 맞춘 지수입니다. 연령대끼리 높낮이를 비교하거나 이용자 비중으로 읽을 수 없습니다.',
-    `${legend(groups)}<div class="multiples">${ages.map((a) => `<div><h4>${a.name}</h4>${canvas(`c-age-${a.id}`, `${a.name} 검색 지수`, true)}</div>`).join('')}</div>`);
+function splitPanel(title, parts, kind, groups, each) {
+  const shown = splitGroups(groups, kind, parts);
+  if (!shown.length) return '';
+  return panel(title, `${each} 따로 최고값을 100으로 맞춘 지수입니다. 그래프끼리 높낮이를 비교하거나 이용자 비중으로 읽을 수 없습니다.`,
+    `${legend(groups)}<div class="multiples">${shown.map((p) => `<div><h3 class="sub">${p.name}</h3>${canvas(`c-${kind}-${p.id}`, `${p.name} 검색 지수`, true)}</div>`).join('')}</div>`);
+}
+
+function installText(app) {
+  const p = latest(series(data.observations, { metric: 'installs_floor', entity: app }));
+  return p ? `${num(p.value / 10000)}만 회 이상` : '확인 안 됨';
+}
+
+function drawReviews(id, country, source, days) {
+  lineChart(id, {
+    days, unit: '개', source, events: data.config.events, y: { beginAtZero: true },
+    format: (v, axis) => (axis ? (v >= 10000 ? `${num(v / 10000, v % 10000 ? 1 : 0)}만` : num(v)) : `${num(v)}개`),
+    items: apps().map((a) => ({ name: a.name, color: COLORS[a.id], points: reviewSeries(a.id, country) })),
+  });
+}
+
+/** 항목 이름, 막대, 숫자를 한 줄에 적는 비중 그래프. 값이 그대로 보이므로 별도 풀이가 필요 없다. */
+function bars(rows, color, caption) {
+  return `<table class="bars"><caption>${caption}</caption><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.name)}</th>
+    <td><i style="width:${Math.max(0, Math.min(100, r.value))}%;background:var(${r.color ?? color})"></i></td><td class="n">${num(r.value, 1)}%</td></tr>`).join('')}</tbody></table>`;
+}
+
+const regionName = (c) => ({ kr: '한국', us: '미국', ww: '전 세계', 해외: '해외' }[c] ?? c);
+const figureText = (r) => `${num(Number(r.value), Number.isInteger(Number(r.value)) ? 0 : String(r.value).split('.')[1].length)}${r.unit}`;
+
+function reportedTable(id, title, rows, note) {
+  return table(id, title, [
+    ['지표', (r) => r.metric], ['대상', (r) => r.subject], ['지역', (r) => regionName(r.country)], ['기간', (r) => r.period],
+    ['기준일', (r) => r.period_date, null, 'csv-only'],
+    ['값', (r) => Number(r.value), (r) => `<b>${figureText(r)}</b>`, 'n'], ['단위', (r) => r.unit, null, 'csv-only'],
+    ['조사기관', (r) => r.publisher, (r) => link(r.source_url, r.publisher)], ['참고', (r) => r.note, null, 'long'],
+    ['출처 링크', (r) => r.source_url, () => '', 'csv-only'],
+  ], rows, { note });
+}
+
+function usersPanel(mix) {
+  const rows = reported('users').filter((r) => r.country === 'kr' && (state.app === 'all' || r.subject === appName(state.app)));
+  const age = mix && state.app !== 'muse' ? panel('피클 이용자 연령대', '2026년 11월 월간 이용자 57만 6,559명 기준, 모바일인덱스. 뮤즈의 연령 구성은 아직 공개되지 않았습니다.',
+    `${bars(mix, '--pickle', '월간 이용자 중 비중')}<p class="foot">보도된 20대 이용자 수, 20·30대 비중, 20~40대 비중에서 계산했습니다. ${link(figure('20·30대 비중').source_url, '한국경제')} · ${link(figure('20~40대 비중').source_url, '머니투데이')}</p>`) : '';
+  return age + reportedTable('users', '국내 이용자 수치', rows, '기사에 실린 조사 결과입니다. 조사기관마다 표본이 달라 같은 날의 값도 두 배 가까이 차이 납니다. 같은 기관끼리만 비교하세요.');
 }
 
 function drawRank(id, country, days) {
@@ -277,12 +327,13 @@ function global() {
     [`${appName(id)} 순위`, (r) => latest(r[id])?.value ?? '', (r) => `<b>${rankText(latest(r[id]))}</b>`],
     [`${appName(id)} 변화`, (r) => recent(r[id]).replace(/<[^>]+>/g, ''), (r) => recent(r[id])],
   ];
-  const all = data.observations.filter((o) => o.country === state.country && ['dau', 'app_store_rank'].includes(o.metric)
+  const all = data.observations.filter((o) => o.country === state.country && ['dau', 'app_store_rank', 'review_count', 'review_average'].includes(o.metric)
     && (o.metric !== 'dau' || `${o.source}|${o.platform}` === option?.id) && (state.app === 'all' || o.entity === state.app));
   const days = rangeDays(data.today, state.range, all.map((o) => o.period_date).sort()[0]);
   const name = countryName(state.country);
-  const html = `${table('countries', '국가별 App Store 무료 순위', [
-    ['국가', (r) => countryName(r.code)], ...apps().flatMap((a) => rankColumns(a.id)), ['관측일', (r) => latest(r.muse)?.date ?? ''],
+  const html = `${table('countries', '국가별 App Store 순위와 평가 수', [
+    ['국가', (r) => countryName(r.code)], ...apps().flatMap((a) => rankColumns(a.id)),
+    ...apps().map((a) => [`${a.name} 평가 수`, (r) => latest(reviewSeries(a.id, r.code))?.value ?? '', (r) => (latest(reviewSeries(a.id, r.code)) ? num(latest(reviewSeries(a.id, r.code)).value) : ''), 'n']), ['관측일', (r) => latest(r.muse)?.date ?? ''],
   ], rows, { note: '차트 밖은 앱이 있지만 100위 안에 없는 경우, 스토어 미등록은 Apple 조회 결과가 0건인 경우입니다.' })}
     <div class="filters">${rangeChips()}${select('country', '국가', [...codes, ...(hasWorld ? ['ww'] : [])].map((c) => [c, countryName(c)]))}${appSelect()}${options.length ? select('dau', 'DAU 출처', options.map((o) => [o.id, o.label]), option.id) : ''}</div>
     <div class="two">
@@ -290,6 +341,7 @@ function global() {
       ${panel(`${name} DAU`, option ? esc(option.label) : '', option ? legend(apps()) + canvas('c-gdau', `${name} DAU 추이`)
         : empty(sourceState(sourceOf('similarweb'), today()), '해외 DAU는 유료 Similarweb 키가 있을 때 로컬 화면에서만 표시합니다. 순위로 이용자 수를 추정하지 않습니다.'))}
     </div>
+    ${reportedTable('users-global', '해외 이용자 수치', reported('users').filter((r) => r.country !== 'kr'), '센서타워 추정치를 인용한 보도입니다. 지역과 기간이 같은 값끼리만 비교하세요.')}
     ${observationTable('global', all, days)}`;
   return [html, () => {
     drawRank('c-grank', state.country, days);
@@ -299,76 +351,71 @@ function global() {
   }];
 }
 
-// ---------- 쇼핑·실적 ----------
+// ---------- 쇼핑·결제, 광고 ----------
 
-const quarterName = (d) => `${d.slice(2, 4)}년 ${Number(d.slice(5, 7)) / 3}분기`;
-const won = (v) => `${num(eok(v), eokDigits(v))}억원`;
-const yoyHtml = (q) => (q.yoy === null ? (q.before === null ? '' : '전년 적자') : `<span class="${q.yoy >= 0 ? 'up' : 'down'}">${q.yoy > 0 ? '+' : ''}${num(q.yoy, 1)}%</span>`);
+const figureCard = (title, r, extra = '') => card(title, r ? `${value(num(Number(r.value), Number.isInteger(Number(r.value)) ? 0 : 1), r.unit)}<ul><li>${regionName(r.country)} · ${esc(r.period)}</li>${extra ? `<li>${extra}</li>` : ''}</ul>` : empty('관측 없음', ''),
+  r ? link(r.source_url, r.publisher) : '');
 
-function company() {
-  const id = state.company;
-  const revenue = quarters(data.observations, id, 'revenue');
-  const profit = quarters(data.observations, id, 'operating_income');
-  const payRevenue = series(data.observations, { source: 'company_ir', entity: 'kakaopay', metric: '결제서비스 매출', granularity: 'quarter' });
-  const base = latest(payRevenue);
-  const filings = data.filings.filter((f) => f.company === id).slice(0, 12);
-  const rows = revenue.map((r) => ({ ...r, profit: at(profit, r.date) }));
-
-  const linkRows = data.config.linkages.map((l) => ({ ...l, r: latest(quarters(data.observations, l.company, 'revenue')), p: latest(quarters(data.observations, l.company, 'operating_income')) }));
-  const linkTable = `<div class="scroll"><table class="wrap"><thead><tr><th>기업</th><th>뮤즈와의 연결</th><th>먼저 움직일 숫자</th><th>실적에서 확인할 항목</th><th class="n">최근 분기 매출</th><th class="n">최근 분기 영업이익</th></tr></thead><tbody>
-    ${linkRows.map((l) => `<tr><td><b>${esc(companyName(l.company))}</b></td><td>${esc(l.link)}<br>${link(l.url, l.evidence)}</td><td>${esc(l.watch)}</td><td>${esc(l.confirm)}</td>
-      ${[l.r, l.p].map((q) => `<td class="n">${q ? `${won(q.value)}<br>${yoyHtml(q)} <small>${quarterName(q.date)}</small>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-
-  const html = `${panel('이용 변화가 실적으로 이어지는 길', '연결은 공식 발표로 확인된 것만 적었습니다. 매출에 얼마나 반영됐는지는 아직 확인된 숫자가 없습니다. 증감률은 전년 동기 대비입니다.', linkTable)}
-    <div class="filters">${chips('company', data.config.companies.map((c) => [c.id, c.name]))}</div>
-    <div class="two">
-      ${panel(`${companyName(id)} 분기 매출`, '연결 기준, 억원', rows.length ? canvas('c-rev', '분기 매출') : empty(sourceState(sourceOf('opendart'), today()), ''))}
-      ${panel(`${companyName(id)} 분기 영업이익`, '연결 기준, 억원', rows.length ? canvas('c-op', '분기 영업이익') : empty(sourceState(sourceOf('opendart'), today()), ''))}
-    </div>
-    ${table('financials', `${companyName(id)} 분기 실적`, [
-      ['분기', (r) => r.date, (r) => quarterName(r.date)],
-      ['매출(억원)', (r) => eok(r.value), (r) => num(eok(r.value), eokDigits(r.value)), 'n'],
-      ['매출 전년비(%)', (r) => r.yoy ?? '', yoyHtml, 'n'],
-      ['영업이익(억원)', (r) => (r.profit ? eok(r.profit.value) : ''), (r) => (r.profit ? num(eok(r.profit.value), eokDigits(r.profit.value)) : ''), 'n'],
-      ['영업이익 전년비(%)', (r) => r.profit?.yoy ?? '', (r) => (r.profit ? yoyHtml(r.profit) : ''), 'n'],
-      ['누적 매출(억원)', (r) => ytd(id, 'revenue', r.date) ?? '', (r) => numOrBlank(ytd(id, 'revenue', r.date)), 'n'],
-      ['누적 영업이익(억원)', (r) => ytd(id, 'operating_income', r.date) ?? '', (r) => numOrBlank(ytd(id, 'operating_income', r.date)), 'n'],
-      ['구분', (r) => (r.status === 'observed' ? '공시 값' : r.note), null],
-      ['출처', (r) => r.url, (r) => link(r.url, 'DART 원문')],
-    ], rows, { sort: { column: 0, direction: -1 }, note: '4분기는 연간에서 3분기 누적을 뺀 계산값입니다. 전년비는 같은 보고서에 실린 비교값을 씁니다.' })}
-    <div class="two">
-      ${panel('카카오페이 추가 매출 계산', '실제 측정값이 아니라 가정을 넣어 보는 계산기입니다.', base ? `
-        <div class="calc"><label>순증 거래액 (억원)<input id="s-tpv" type="number" min="0" inputmode="decimal"></label>
-        <label>가정 실효 수수료율 (%)<input id="s-fee" type="number" min="0" step="0.01" inputmode="decimal"></label></div>
-        <p id="s-out" class="result" aria-live="polite">두 값을 넣으면 계산합니다.</p>
-        <p class="foot">기준: ${quarterName(base.date)} 결제서비스 매출 ${won(base.value)} (${esc(base.note)}) · ${link(base.url, 'DART 원문')}</p>` : empty('기준 매출 없음', ''))}
-      ${panel(`${companyName(id)} 최근 공시`, '최근 60일', filings.length ? `<ul class="filings">${filings.map((f) => `<li><time>${f.date.slice(4, 6)}.${f.date.slice(6)}</time>${link(f.url, f.title)}</li>`).join('')}</ul>` : empty('최근 공시 없음', ''))}
-    </div>
-    ${inputPanels()}`;
-
-  return [html, () => {
-    const draw = (cid, list, color) => barChart(cid, {
-      labels: list.map((q) => quarterName(q.date).replace('년 ', '.').replace('분기', 'Q')), values: list.map((q) => eok(q.value)), unit: '억원', color,
-      format: (v, axis) => (axis ? num(v) : `${num(v, Math.abs(v) < 1000 ? 1 : 0)}억원`),
-      footer: (i) => `${list[i].yoy === null ? '전년비 없음' : `전년 동기 대비 ${list[i].yoy > 0 ? '+' : ''}${num(list[i].yoy, 1)}%`}\n출처 OpenDART ${list[i].status === 'observed' ? '' : `(${list[i].note})`}`,
-    });
-    draw('c-rev', revenue, '--muse');
-    draw('c-op', profit, '--series-3');
-    drawInputCharts();
-    const out = document.getElementById('s-out');
-    const update = () => {
-      const s = sensitivity(document.getElementById('s-tpv').value, document.getElementById('s-fee').value, base.value);
-      out.innerHTML = s ? `추가 매출 <b>${num(eok(s.revenueKrw), 1)}억원</b>, 기준 분기 결제서비스 매출의 <b>${num(s.share, 1)}%</b>` : '두 값을 넣으면 계산합니다.';
-    };
-    ['s-tpv', 's-fee'].forEach((i) => document.getElementById(i)?.addEventListener('input', update));
-  }];
+function intentChart(ids, title, note) {
+  const groups = data.config.intent_groups.filter((g) => ids.includes(g.id)).map((g) => ({ ...g, points: searchSeries(g.id, 'search_intent') }));
+  const shown = groups.filter((g) => g.points.length);
+  const missing = groups.filter((g) => !g.points.length).map((g) => g.name);
+  const days = rangeDays(data.today, state.range, shown.map((g) => g.points[0].date).sort()[0]);
+  const html = panel(title, note, shown.length
+    ? `${legend(shown)}${canvas('c-intent', title)}${eventList(days)}${missing.length ? `<p class="foot">${missing.join(', ')} 검색은 네이버가 값을 주지 않을 만큼 적습니다.</p>` : ''}`
+    : empty('아직 검색량이 잡히지 않음', '네이버가 지수를 만들 만큼 검색되면 자동으로 나타납니다.'));
+  return [html, () => shown.length && lineChart('c-intent', {
+    days, unit: '지수 (최고값=100)', format: (v, axis) => num(v, axis ? 0 : 1), source: '네이버 검색어 트렌드', events: data.config.events,
+    y: { min: 0, max: 100 }, items: shown.map((g) => ({ name: g.name, color: COLORS[g.id], points: g.points })),
+  })];
 }
 
-const ytd = (entity, metric, date) => {
-  const p = at(series(data.observations, { source: 'opendart', entity, metric, granularity: 'ytd' }), date);
-  return p ? eok(p.value) : null;
-};
-const numOrBlank = (v) => (v === null ? '' : num(v, Math.abs(v) < 1000 ? 1 : 0));
+function shopping() {
+  const open = data.config.payment_open;
+  const [chart, draw] = intentChart(['muse_shopping', 'muse_pay', 'pickle_shopping'], '쇼핑·결제 검색 관심도', '국내 네이버 검색. 쇼핑·결제·광고 검색어 묶음 중 가장 높은 날을 100으로 둔 값이라 앱 이름 검색 지수와는 비교할 수 없습니다.');
+  const orders = reported('shopping').filter((r) => r.metric === 'AI 에이전트 주문 점유율');
+  const { recommended, paid } = inputPanels();
+  const html = `<p class="notice"><b>국내 결제 건수와 거래액은 아직 공개된 적이 없습니다.</b> ${esc(open.date ? `카카오페이 결제 개방일 ${open.date}` : open.note)} ${link(open.url, '공식 발표')}</p>
+    <div class="cards">
+      ${figureCard('AI 에이전트 주문 중 뮤즈', figure('AI 에이전트 주문 점유율', '뮤즈'))}
+      ${figureCard('뮤즈 이용자 중 쇼핑 이용', figure('주간 이용자 중 쇼핑 이용 비중'), '주간 이용자 기준')}
+      ${figureCard('뮤즈 평균 주문 금액', figure('평균 주문 금액'), '여행 예약 포함')}
+    </div>
+    <div class="filters">${rangeChips()}</div>
+    ${chart}
+    ${panel('AI 에이전트가 낸 주문의 점유율', '해외, 11월 22일로 끝난 주. 한 조사기관의 거래 데이터이며 산출 방법은 공개되지 않았습니다.', `${bars(orders.map((r) => ({ name: r.subject, value: Number(r.value), color: r.subject === '뮤즈' ? '--muse' : '--ink-3' })), '--muse', '주문 건수 기준')}<p class="foot">${link(orders[0]?.source_url, 'Forter · CNBC 보도 인용')}</p>`)}
+    ${reportedTable('shopping', '쇼핑·결제 수치', reported('shopping'), '기사와 공식 발표에 실린 값입니다. 모두 해외 수치입니다.')}
+    ${paid}${recommended}${inputChartPanels('payments')}`;
+  return [html, () => { draw(); drawInputCharts('payments'); }];
+}
+
+function ads() {
+  const status = data.config.ad_status;
+  const [chart, draw] = intentChart(['muse_ads'], '뮤즈 광고 검색 관심도', '국내 네이버 검색. 쇼핑·결제·광고 검색어 묶음 중 가장 높은 날을 100으로 둔 값입니다.');
+  const of = (metric) => reported('ads').filter((r) => r.metric === metric).map((r) => ({ name: r.subject, value: Number(r.value), url: r.source_url }));
+  const routes = of('다운로드 유입 경로');
+  const spend = of('메타 자사 광고비 비중(2026년)');
+  const paidShare = routes.filter((r) => r.name.includes('광고')).reduce((sum, r) => sum + r.value, 0);
+  const rest = 100 - routes.reduce((sum, r) => sum + r.value, 0);
+  const share = reported('ads').filter((r) => r.metric === '메타 자사 광고비 중 뮤즈 비중').sort((a, b) => a.period_date.localeCompare(b.period_date));
+  const now = latest(share);
+  const { ad } = inputPanels();
+  const html = `<p class="notice"><b>${esc(status.text)}</b> (${status.date} ${link(status.url, '보도')}) ${esc(status.test)} ${link(status.test_url, '시험 내용')}</p>
+    <div class="cards">
+      ${figureCard('메타 자사 광고비 중 뮤즈', now, share.length > 1 ? `${esc(share[0].period)} ${num(Number(share[0].value))}%` : '')}
+      ${card('뮤즈 다운로드 중 광고 유입', `${value(num(paidShare), '%')}<ul><li>전 세계 · 출시 3개월</li><li>${routes.filter((r) => r.name.includes('광고')).map((r) => `${r.name} ${num(r.value)}%`).join(', ')}</li></ul>`, link(routes[0]?.url, '센서타워'))}
+      ${figureCard('뮤즈 광고 중 메타 지면 노출', figure('뮤즈 광고 중 메타 지면 노출 비중'), '인스타그램·페이스북 등 자사 지면')}
+    </div>
+    <div class="two">
+      ${panel('뮤즈 다운로드 유입 경로', '전 세계, 출시 3개월. 센서타워 추정.', bars([...routes, { name: '나머지(계산)', value: rest }], '--muse', '다운로드 중 비중'))}
+      ${panel('메타가 자사 서비스를 알리는 데 쓴 광고비', '2026년 누적 비중. 센서타워 추정.', bars(spend.map((r) => ({ ...r, color: r.name === '뮤즈' ? '--muse' : '--ink-3' })), '--muse', '메타 자사 광고비 중 비중'))}
+    </div>
+    ${reportedTable('ads-reported', '광고 수치', reported('ads'), '메타가 뮤즈를 알리려고 쓴 광고입니다. 광고주가 뮤즈 안에 집행한 광고가 아닙니다.')}
+    <div class="filters">${rangeChips()}</div>
+    ${chart}
+    ${ad}${inputChartPanels('ads')}`;
+  return [html, () => { draw(); drawInputCharts('ads'); }];
+}
 
 function inputPanels() {
   const { recommendations, payments, ads } = data.tables;
@@ -384,31 +431,33 @@ function inputPanels() {
   const n = (key) => [(r) => Number(r[key]), (r) => num(Number(r[key])), 'n'];
   const paid = payments.length ? table('payments', '뮤즈 경유 결제', [...common('merchant', '가맹점'), ['결제 건수', ...n('paid_orders')], ['환불 건수', ...n('refund_orders')],
     ['순거래액(억원)', (r) => eok(Number(r.net_tpv_krw)), (r) => num(eok(Number(r.net_tpv_krw)), 2), 'n'], ['출처', (r) => r.source_url, (r) => link(r.source_url, '원문')]], payments, { sort: { column: 0, direction: -1 } })
-    : panel('뮤즈 경유 결제', '', empty('가맹점 집계 없음', `주문·정산 데이터에서 뮤즈 채널로 표시된 건만 넣을 수 있습니다. ${esc(data.config.payment_open.date ? `결제 개방일 ${data.config.payment_open.date}` : data.config.payment_open.note)} ${link(data.config.payment_open.url, '공식 발표')}`));
+    : panel('뮤즈 경유 결제', '', empty('가맹점 집계 없음', '가맹점의 주문·정산 자료에서 뮤즈로 들어온 건을 <code>data/manual/payments.csv</code>에 넣으면 건수와 거래액을 그립니다.'));
   const ad = ads.length ? table('ads', '뮤즈 광고', [...common('advertiser', '광고주'), ['지면', (r) => r.placement], ['노출', ...n('impressions')], ['클릭', ...n('clicks')],
     ['집행액(억원)', (r) => eok(Number(r.spend_krw)), (r) => num(eok(Number(r.spend_krw)), 2), 'n'], ['출처', (r) => r.source_url, (r) => link(r.source_url, '원문')]], ads, { sort: { column: 0, direction: -1 } })
     : panel('뮤즈 광고', '', empty('광고주 집계 없음', '뮤즈 지면으로 구분된 집행 데이터만 넣습니다. Instagram·Facebook 집행액으로 대신하지 않습니다.'));
-  return `${recommended}<div class="two">${paid}${ad}</div>${inputCharts().map(([title, list]) => panel(title, '입력된 자료의 날짜별 합계입니다.',
-    `<div class="two">${list.map((c) => `<div><h3 class="sub">${c.name}</h3>${canvas(c.id, c.name, true)}</div>`).join('')}</div>`)).join('')}`;
+  return { recommended, paid, ad };
 }
 
+const inputChartPanels = (kind) => inputCharts(kind).map(([title, list]) => panel(title, '입력된 자료의 날짜별 합계입니다.',
+  `<div class="two">${list.map((c) => `<div><h3 class="sub">${c.name}</h3>${canvas(c.id, c.name, true)}</div>`).join('')}</div>`)).join('');
+
 /** 결제·광고 입력이 있을 때만 그래프를 만든다. */
-function inputCharts() {
+function inputCharts(kind) {
   const { payments, ads } = data.tables;
   const count = (unit) => ({ unit, format: (v, axis) => `${num(v)}${axis ? '' : unit}` });
   const krw = { unit: '억원', scale: 1e-8, format: (v, axis) => `${num(v, 2)}${axis ? '' : '억원'}` };
   return [
-    payments.length && ['뮤즈 경유 결제 추이', [
+    kind === 'payments' && payments.length && ['뮤즈 경유 결제 추이', [
       { id: 'c-orders', name: '결제 건수', rows: payments, field: 'paid_orders', ...count('건') },
       { id: 'c-tpv', name: '순거래액', rows: payments, field: 'net_tpv_krw', ...krw }]],
-    ads.length && ['뮤즈 광고 추이', [
+    kind === 'ads' && ads.length && ['뮤즈 광고 추이', [
       { id: 'c-impressions', name: '노출', rows: ads, field: 'impressions', ...count('회') },
       { id: 'c-spend', name: '집행액', rows: ads, field: 'spend_krw', ...krw }]],
   ].filter(Boolean);
 }
 
-function drawInputCharts() {
-  inputCharts().flatMap(([, list]) => list).forEach((c) => {
+function drawInputCharts(kind) {
+  inputCharts(kind).flatMap(([, list]) => list).forEach((c) => {
     const points = dailyTotals(c.rows, c.field).map((p) => ({ ...p, value: p.value * (c.scale ?? 1) }));
     lineChart(c.id, { days: rangeDays(latest(points).date, 'all', points[0].date), unit: c.unit, format: c.format, source: '집계 입력값', y: { beginAtZero: true }, items: [{ name: c.name, color: '--muse', points }] });
   });
@@ -436,7 +485,7 @@ function status() {
 
 // ---------- 실행 ----------
 
-const VIEWS = { home, global, company, status };
+const VIEWS = { home, shopping, ads, global, status };
 
 function render() {
   destroyCharts();

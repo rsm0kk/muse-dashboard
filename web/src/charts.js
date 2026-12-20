@@ -1,9 +1,9 @@
 import {
-  BarController, BarElement, CategoryScale, Chart, LinearScale, LineController, LineElement, PointElement, Tooltip,
+  CategoryScale, Chart, LinearScale, LineController, LineElement, PointElement, Tooltip,
 } from 'chart.js';
 import { onCalendar } from './calc.js';
 
-Chart.register(BarController, BarElement, CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip);
+Chart.register(CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip);
 
 const charts = new Map();
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -132,21 +132,5 @@ export function lineChart(id, { days, items, unit, format, source, events = [], 
     },
     options: config,
     plugins: [eventLines, unitLabel, guide],
-  }));
-}
-
-export function barChart(id, { labels, values, unit, format, color, footer }) {
-  const canvas = document.getElementById(id);
-  if (!canvas) return;
-  charts.get(id)?.destroy();
-  charts.set(id, new Chart(canvas, {
-    type: 'bar',
-    data: { labels, datasets: [{ data: values, backgroundColor: css(color), borderRadius: 4, maxBarThickness: 30 }] },
-    options: options({
-      unit, labels, tick: (v) => format(v, true),
-      tooltipLabel: (c) => ` ${format(values[c.dataIndex])}`,
-      tooltipFooter: (c) => (c[0] ? footer(c[0].dataIndex) : ''),
-    }),
-    plugins: [unitLabel],
   }));
 }

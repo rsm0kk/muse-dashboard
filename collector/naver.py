@@ -10,19 +10,17 @@ DOC = "https://api.ncloud-docs.com/docs/naver-api-hub-search-trend"
 PATH = ROOT / "data" / "observations" / "naver_trend.csv"
 
 
-def body(cfg: dict, end: str, ages: list[str] | None = None) -> dict:
+def body(cfg: dict, end: str, groups: list[dict], **filters) -> dict:
     data = {
         "startDate": cfg["start_date"], "endDate": end,
         "timeUnit": "date",  # 공식 명세의 일간 값. "day" 는 허용값이 아니다.
-        "keywordGroups": [{"groupName": g["name"], "keywords": g["keywords"]} for g in cfg["groups"]],
+        "keywordGroups": [{"groupName": g["name"], "keywords": g["keywords"]} for g in groups],
     }
-    if ages:
-        data["ages"] = ages
-    return data
+    return data | filters
 
 
-def parse(payload: dict, cfg: dict, metric: str, observed_at: str) -> list[dict]:
-    ids = {g["name"]: g["id"] for g in cfg["groups"]}
+def parse(payload: dict, groups: list[dict], metric: str, observed_at: str) -> list[dict]:
+    ids = {g["name"]: g["id"] for g in groups}
     rows = []
     for result in payload.get("results") or []:
         if result.get("title") not in ids:
@@ -55,16 +53,19 @@ def collect(cfg: dict, path=PATH) -> dict:
     end = (today_kst() - timedelta(days=1)).isoformat()
     headers = {"X-NCP-APIGW-API-KEY-ID": cid, "X-NCP-APIGW-API-KEY": csecret, "Content-Type": "application/json"}
 
-    def run(metric, ages=None):
-        payload = get_json("POST", URL, headers=headers, json=body(ncfg, end, ages))
-        return replace_metric(path, metric, parse(payload, ncfg, metric, now_iso()))
+    def run(metric, groups, **filters):
+        payload = get_json("POST", URL, headers=headers, json=body(ncfg, end, groups, **filters))
+        return replace_metric(path, metric, parse(payload, groups, metric, now_iso()))
 
-    changed, failed = run("search_index"), []
-    for age in ncfg["ages"]:
+    # 요청마다 최고값이 따로 100이 된다. 검색량이 작은 쇼핑·결제·광고는 앱 이름과 따로 요청해야 움직임이 보인다.
+    changed, failed = run("search_index", ncfg["groups"]), []
+    parts = [("쇼핑·결제·광고 검색어", "search_intent", ncfg["intent_groups"], {})]
+    parts += [(g["name"], f"search_index_gender_{g['id']}", ncfg["groups"], {"gender": g["id"]}) for g in ncfg["genders"]]
+    parts += [(a["name"], f"search_index_age_{a['id']}", ncfg["groups"], {"ages": a["codes"]}) for a in ncfg["ages"]]
+    for name, metric, groups, filters in parts:
         try:
-            changed += run(f"search_index_age_{age['id']}", age["codes"])
+            changed += run(metric, groups, **filters)
         except SourceError as exc:
-            failed.append(age["name"])
-            print(f"  연령 {age['name']}: 실패 - {exc}")
-    return {"changed": changed, "failed_parts": failed,
-            "message": f"실패 연령대: {', '.join(failed)}" if failed else ""}
+            failed.append(name)
+            print(f"  {name}: 실패 - {exc}")
+    return {"changed": changed, "failed_parts": failed, "message": f"실패: {', '.join(failed)}" if failed else ""}

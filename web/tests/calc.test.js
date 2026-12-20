@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  addDays, changes, dailyTotals, onCalendar, quarters, rangeDays, rankChange, ratio, recommendationRates, sensitivity, series,
-  sourceState, toCsv, weeklyCross,
+  addDays, ageMix, changes, dailyTotals, onCalendar, rangeDays, rankChange, ratio, recommendationRates, series, sourceState, toCsv,
+  weeklyCross,
 } from '../src/calc.js';
 
 const points = (o) => Object.entries(o).map(([date, value]) => ({ date, value }));
@@ -59,17 +59,6 @@ test('차트 밖 관측은 값이 null 이다', () => {
   assert.deepEqual([s[0].value, s[0].sample], [null, 100]);
 });
 
-test('분기 전년비는 같은 보고서의 비교값을 쓰고 적자 기준이면 비운다', () => {
-  const o = (metric, granularity, period_date, value) => ({ source: 'opendart', entity: 'x', metric, granularity, period_date, value: String(value) });
-  const list = [
-    o('revenue', 'quarter', '2025-09-30', 90), o('revenue', 'quarter', '2026-09-30', 120), o('revenue_prior', 'quarter', '2026-09-30', 100),
-    o('revenue', 'quarter', '2026-12-31', 60), o('revenue_prior', 'ytd', '2026-09-30', 300), o('revenue_prior', 'ytd', '2026-12-31', 350),
-    o('operating_income', 'quarter', '2026-09-30', 5), o('operating_income_prior', 'quarter', '2026-09-30', -5),
-  ];
-  assert.deepEqual(quarters(list, 'x', 'revenue').map((q) => q.yoy), [null, 20, 20]);
-  assert.equal(quarters(list, 'x', 'operating_income')[0].yoy, null);
-});
-
 test('추천률은 추천이 없던 질문도 분모에 넣고 같은 질문 묶음끼리만 비교한다', () => {
   const row = (period_date, question_id, rank, seller, sample_set = 'a') => ({ period_date, app: 'muse', sample_set, question_id, rank, seller });
   const r = recommendationRates([
@@ -89,10 +78,12 @@ test('입력 집계는 같은 날짜끼리만 더하고 빈 날을 만들지 않
   assert.deepEqual(dailyTotals(rows, 'v'), [{ date: '2026-12-17', value: 1 }, { date: '2026-12-19', value: 7 }]);
 });
 
-test('추가 매출 계산은 두 값을 모두 넣었을 때만 나온다', () => {
-  assert.equal(sensitivity('', '1', 1e9), null);
-  const s = sensitivity('1000', '1.5', 150e9);
-  assert.ok(Math.abs(s.revenueKrw - 1.5e9) < 1e-3 && Math.abs(s.share - 1) < 1e-9);
+test('연령 구성은 합이 100이고 자료가 하나라도 없으면 만들지 않는다', () => {
+  const row = (metric, value) => ({ metric, subject: '가', period: '11월', value: String(value) });
+  const rows = [row('월간 이용자(MAU)', 1000), row('20대 이용자', 300), row('20·30대 비중', 60), row('20~40대 비중', 85)];
+  assert.deepEqual(ageMix(rows, '가', '11월').map((r) => r.value), [30, 30, 25, 15]);
+  assert.equal(ageMix(rows.slice(1), '가', '11월'), null);
+  assert.equal(ageMix(rows, '나', '11월'), null);
 });
 
 test('출처 상태를 구분한다', () => {

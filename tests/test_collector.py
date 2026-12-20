@@ -5,7 +5,7 @@ import json
 import pytest
 
 from collector import __main__ as cli
-from collector import apple, build, common, dart, manual, naver, similarweb
+from collector import app_reviews, apple, build, common, manual, naver, similarweb
 from collector.common import SourceError, key, obs, read_csv, upsert
 
 CFG = common.settings()
@@ -105,7 +105,7 @@ def test_http_retries_are_limited_and_secrets_hidden(monkeypatch):
         def __init__(self, code):
             self.status_code, self.text = code, "bad key SECRET123"
 
-    monkeypatch.setenv("DART_API_KEY", "SECRET123")
+    monkeypatch.setenv("SIMILARWEB_API_KEY", "SECRET123")
     monkeypatch.setattr(common.requests, "request", lambda *a, **k: calls.append(1) or Response(503))
     with pytest.raises(SourceError):
         common.request("GET", "https://example.test")
@@ -128,14 +128,17 @@ def naver_payload(values):
 
 
 def test_naver_sends_every_group_in_one_daily_request():
-    body = naver.body(CFG["naver"], "2026-12-19")
+    body = naver.body(CFG["naver"], "2026-12-19", CFG["naver"]["groups"])
     assert body["timeUnit"] == "date" and body["startDate"] == CFG["naver"]["start_date"]
-    assert len(body["keywordGroups"]) == 4 and "ages" not in body
+    assert len(body["keywordGroups"]) == 2 and "ages" not in body
+    assert naver.body(CFG["naver"], "2026-12-19", CFG["naver"]["groups"], gender="f")["gender"] == "f"
+    for groups in (CFG["naver"]["groups"], CFG["naver"]["intent_groups"]):  # 공식 한도: 묶음 5개, 묶음당 20개
+        assert len(groups) <= 5 and all(len(g["keywords"]) <= 20 for g in groups)
 
 
 def test_naver_replaces_whole_window_instead_of_splicing(tmp_path):
     path = tmp_path / "n.csv"
-    cfg = CFG["naver"]
+    cfg = CFG["naver"]["groups"]
     first = naver.parse(naver_payload([("2026-12-17", 50), ("2026-12-18", 100)]), cfg, "search_index", "2026-12-19T07:20:00+09:00")
     second = naver.parse(naver_payload([("2026-12-18", 40), ("2026-12-19", 100)]), cfg, "search_index", "2026-12-20T07:20:00+09:00")
     naver.replace_metric(path, "search_index", first)
@@ -171,31 +174,27 @@ def test_similarweb_never_sums_platforms_and_refetches_seven_days(tmp_path, monk
     assert {c["start_date"] for c in calls} == {expected} and len(read_csv(path)) == 4
 
 
-# ---------- DART ----------
+# ---------- 앱 장터 평가 수 ----------
 
-def item(account, name, **amounts):
-    return {"sj_div": "IS", "account_id": account, "account_nm": name, "currency": "KRW", "rcept_no": "20260814000001", **amounts}
-
-
-def test_dart_separates_quarter_and_ytd_and_keeps_losses():
-    rows = dart.parse_report([
-        item("ifrs-full_Revenue", "매출액", thstrm_amount="60", thstrm_add_amount="110", frmtrm_q_amount="50", frmtrm_add_amount="90"),
-        item("dart_OperatingIncomeLoss", "영업이익(손실)", thstrm_amount="-5", thstrm_add_amount="(12)", frmtrm_q_amount="1", frmtrm_add_amount="2"),
-    ], "cj", 2026, "06", "CFS")
-    got = {(r["metric"], r["granularity"]): int(r["value"]) for r in rows}
-    assert got[("revenue", "quarter")] == 60 and got[("revenue", "ytd")] == 110
-    assert got[("operating_income", "quarter")] == -5 and got[("operating_income", "ytd")] == -12
-    derived = {(r["metric"], r["period_date"], r["granularity"]): (int(r["value"]), r["status"]) for r in dart.derive(rows)}
-    assert derived[("operating_income", "2026-03-31", "quarter")] == (-7, "derived")
-    assert derived[("revenue", "2025-06-30", "quarter")] == (50, "comparative")
+def test_review_counts_come_only_from_the_requested_app():
+    app = CFG["apps"][0]
+    found = {"trackId": int(app["ios"]), "userRatingCount": 12, "averageUserRating": 4.80089}
+    rows = app_reviews.parse_apple({"results": [found]}, app, "kr")
+    assert [(r["metric"], r["value"]) for r in rows] == [("review_count", "12"), ("review_average", "4.801")]
+    assert app_reviews.parse_apple({"results": []}, app, "gb") == []  # 장터에 없으면 0으로 채우지 않는다
+    for bad in ({}, {"results": [{**found, "trackId": 1}]}, {"results": [{"trackId": int(app["ios"])}]}):
+        with pytest.raises(SourceError):
+            app_reviews.parse_apple(bad, app, "kr")
 
 
-def test_dart_fourth_quarter_is_annual_minus_nine_months():
-    nine = dart.parse_report([item("ifrs-full_Revenue", "매출액", thstrm_amount="30", thstrm_add_amount="90")], "cj", 2025, "09", "CFS")
-    full = dart.parse_report([item("ifrs-full_Revenue", "매출액", thstrm_amount="130")], "cj", 2025, "12", "CFS")
-    assert [r["granularity"] for r in full] == ["ytd"]
-    q4 = [r for r in dart.derive(nine + full) if r["period_date"] == "2025-12-31"]
-    assert [(r["value"], r["granularity"], r["status"]) for r in q4] == [("40", "quarter", "derived")]
+def test_google_play_page_is_worldwide_and_layout_change_is_an_error():
+    page = ('<script type="application/ld+json" nonce="x">{"aggregateRating":{"ratingCount":"345"}}</script>'
+            '<div class="a">1,000만+</div><div class="b">다운로드</div>')
+    rows = app_reviews.parse_play(page, CFG["apps"][0])
+    assert [(r["metric"], r["value"], r["country"]) for r in rows] == [
+        ("review_count", "345", "ww"), ("installs_floor", "10000000", "ww")]
+    with pytest.raises(SourceError):
+        app_reviews.parse_play("<html></html>", CFG["apps"][0])
 
 
 # ---------- 입력 CSV ----------
@@ -209,7 +208,9 @@ def test_manual_files_in_repository_are_valid():
     ("payments", ["2026-12-18", "가맹점", "all", "1", "0", "100", "https://example.test"], "muse"),
     ("payments", ["2026-12-18", "가맹점", "muse", "1", "0", "100", ""], "source_url"),
     ("ads", ["2026-12-18", "광고주", "instagram", "1", "0", "100", "https://example.test"], "뮤즈 지면"),
-    ("ir_metrics", ["2026-09-30", "kakaopay", "x", "quarter", "1.5", "https://example.test", ""], "정수"),
+    ("reported", ["news", "MAU", "뮤즈", "kr", "11월", "2026-11-30", "1", "명", "기관", "https://example.test", ""], "topic"),
+    ("reported", ["users", "MAU", "뮤즈", "kr", "11월", "2026-11-30", "약 57만", "명", "기관", "https://example.test", ""], "숫자"),
+    ("reported", ["users", "MAU", "뮤즈", "kr", "11월", "2026-11-30", "1", "명", "", "https://example.test", ""], "조사기관"),
     ("recommendations", ["2026-12-18", "muse", "s1", "q1", "뷰티", "", "올리브영", "1"], "rank"),
     ("dau_public", ["muse", "kr", "ios+android", "12/18", "1", "wiseapp_public", "https://example.test", ""], "YYYY-MM-DD"),
 ])
@@ -244,7 +245,7 @@ def test_public_check_blocks_secret_and_private_build(tmp_path, monkeypatch, cap
     target = tmp_path / "data" / "dashboard.json"
     target.write_text(json.dumps({"includes_private": False, "observations": []}), encoding="utf-8")
     build.check_public(tmp_path)
-    monkeypatch.setenv("DART_API_KEY", "SECRET123")
+    monkeypatch.setenv("SIMILARWEB_API_KEY", "SECRET123")
     (tmp_path / "app.js").write_text("const k='SECRET123'", encoding="utf-8")
     with pytest.raises(SystemExit) as error:
         build.check_public(tmp_path)

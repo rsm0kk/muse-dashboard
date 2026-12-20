@@ -1,0 +1,46 @@
+topic,metric,subject,country,period,period_date,value,unit,publisher,source_url,note
+users,월간 이용자(MAU),피클,kr,2026년 10월,2026-10-31,34226,명,모바일인덱스,https://www.mt.co.kr/tech/2026/12/03/2026120308580272538,
+users,월간 이용자(MAU),피클,kr,2026년 11월,2026-11-30,576559,명,모바일인덱스,https://www.mt.co.kr/tech/2026/12/03/2026120308580272538,
+users,주간 이용자(WAU),피클,kr,11.23~11.29,2026-11-29,402453,명,모바일인덱스,https://www.mt.co.kr/tech/2026/12/03/2026120308580272538,
+users,주간 이용자(WAU),피클,kr,11.30~12.6,2026-12-06,1170000,명,와이즈앱·리테일,https://zdnet.co.kr/view?no=20261211212619,만 단위로 보도된 값
+users,주간 평균 하루 이용자,피클,kr,11.9~11.15,2026-11-15,121885,명,와이즈앱·리테일,https://zdnet.co.kr/view?no=20261214153550,
+users,주간 평균 하루 이용자,피클,kr,12.7~12.13,2026-12-13,996834,명,와이즈앱·리테일,https://zdnet.co.kr/view?no=20261214153550,
+users,하루 이용자(DAU),피클,kr,10.26,2026-10-26,5694,명,모바일인덱스,https://www.mt.co.kr/tech/2026/12/03/2026120308580272538,
+users,하루 이용자(DAU),피클,kr,12.1,2026-12-01,271676,명,모바일인덱스,https://www.mt.co.kr/tech/2026/12/03/2026120308580272538,와이즈앱·리테일은 같은 날을 50만7707명으로 추정
+users,설치자,피클,kr,12.7,2026-12-07,1750000,명,와이즈앱·리테일,https://zdnet.co.kr/view?no=20261211212619,만 단위로 보도된 값
+users,설치자,피클,kr,12.10,2026-12-10,2020000,명,와이즈앱·리테일,https://zdnet.co.kr/view?no=20261211212619,만 단위로 보도된 값
+users,설치자,뮤즈,kr,12.10,2026-12-10,400000,명,와이즈앱·리테일,https://zdnet.co.kr/view?no=20261211212619,출시 첫날. 만 단위로 보도된 값
+users,신규 설치,피클,kr,2026년 11월,2026-11-30,548327,건,모바일인덱스,https://www.etnews.com/20261210000421,
+users,1인당 월평균 사용시간,피클,kr,2026년 10월,2026-10-31,43.72,분,모바일인덱스,https://www.mt.co.kr/tech/2026/12/03/2026120308580272538,
+users,1인당 월평균 사용시간,피클,kr,2026년 11월,2026-11-30,109.92,분,모바일인덱스,https://www.mt.co.kr/tech/2026/12/03/2026120308580272538,
+users,20대 이용자,피클,kr,2026년 11월,2026-11-30,175887,명,모바일인덱스,https://www.hankyung.com/article/202612174979g,
+users,20·30대 비중,피클,kr,2026년 11월,2026-11-30,60.4,%,모바일인덱스,https://www.hankyung.com/article/202612174979g,
+users,20~40대 비중,피클,kr,2026년 11월,2026-11-30,84,%,모바일인덱스,https://www.mt.co.kr/tech/2026/12/03/2026120308580272538,
+users,챗GPT 동시 이용 비중,피클,kr,2026년 11월,2026-11-30,70.8,%,모바일인덱스,https://www.hankyung.com/article/202612174979g,
+users,클로드 동시 이용 비중,피클,kr,2026년 11월,2026-11-30,28.2,%,모바일인덱스,https://www.hankyung.com/article/202612174979g,
+users,설치 1일 뒤 재방문율,뮤즈,us,9월 설치자,2026-09-30,73,%,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,
+users,설치 7일 뒤 재방문율,뮤즈,us,9월 설치자,2026-09-30,30,%,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,
+users,설치 14일 뒤 재방문율,뮤즈,us,9월 설치자,2026-09-30,23,%,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,
+users,하루 이용자(DAU),뮤즈,us,10.16,2026-10-16,2500000,명,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,
+users,하루 이용자(DAU),뮤즈,ww,12.8로 끝난 주,2026-12-08,6900000,명,센서타워,https://www.kentertechhub.com/meta-muse-growth/,전주와 같은 수준
+users,누적 다운로드,뮤즈,ww,출시~10.17,2026-10-17,10900000,건,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,미국 비중 94%
+users,누적 다운로드,뮤즈,ww,출시 3개월,2026-12-14,35200000,건,센서타워,https://www.kentertechhub.com/meta-muse-growth/,기준일은 기사 게재일
+shopping,AI 에이전트 주문 점유율,뮤즈,해외,11.22로 끝난 주,2026-11-22,51,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용. 산출 방법은 공개되지 않음
+shopping,AI 에이전트 주문 점유율,그록,해외,11.22로 끝난 주,2026-11-22,24,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용. 산출 방법은 공개되지 않음
+shopping,AI 에이전트 주문 점유율,챗GPT,해외,11.22로 끝난 주,2026-11-22,22,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용. 산출 방법은 공개되지 않음
+shopping,AI 에이전트 주문 점유율,구글·인스팅트,해외,11.22로 끝난 주,2026-11-22,3,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용. 산출 방법은 공개되지 않음
+shopping,AI 에이전트 주문 점유율(90일),뮤즈,해외,11.23까지 90일,2026-11-23,45,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용
+shopping,AI 에이전트 결제액 점유율(90일),뮤즈,해외,11.23까지 90일,2026-11-23,43,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용
+shopping,주간 이용자 중 쇼핑 이용 비중,뮤즈,해외,10.21 발표,2026-10-21,25,% 이상,메타,https://finance.biggo.com/news/11861deb-150d-44c4-86f6-be6ffd96eb34,미국·캐나다 서비스 기간의 발표
+shopping,평균 주문 금액,뮤즈,해외,10.21 발표,2026-10-21,200,달러 이상,메타,https://finance.biggo.com/news/11861deb-150d-44c4-86f6-be6ffd96eb34,여행 예약 포함
+shopping,앱 안 결제 순매출(누적),뮤즈,ww,9월 이후,2026-12-14,3100000,달러,센서타워,https://www.kentertechhub.com/meta-muse-growth/,유료 요금제 등 앱 안 결제. 쇼핑 거래액이 아님
+ads,메타 자사 광고비 중 뮤즈 비중,뮤즈,해외,2026년 10월,2026-10-20,39,%,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,메타가 뮤즈를 알리는 데 쓴 비용
+ads,메타 자사 광고비 중 뮤즈 비중,뮤즈,해외,2026년 4분기,2026-12-14,41,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,기사 게재일까지의 집계
+ads,메타 자사 광고비 비중(2026년),인스타그램,해외,2026년 누적,2026-12-14,23.7,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
+ads,메타 자사 광고비 비중(2026년),페이스북,해외,2026년 누적,2026-12-14,23.0,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
+ads,메타 자사 광고비 비중(2026년),뮤즈,해외,2026년 누적,2026-12-14,16.2,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
+ads,메타 자사 광고비 비중(2026년),왓츠앱,해외,2026년 누적,2026-12-14,11.7,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
+ads,다운로드 유입 경로,디스플레이 광고,ww,출시 3개월,2026-12-14,49,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
+ads,다운로드 유입 경로,자연 유입,ww,출시 3개월,2026-12-14,22,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
+ads,다운로드 유입 경로,검색 광고,ww,출시 3개월,2026-12-14,15,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
+ads,뮤즈 광고 중 메타 지면 노출 비중,뮤즈,해외,2026년 누적,2026-12-14,51,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,

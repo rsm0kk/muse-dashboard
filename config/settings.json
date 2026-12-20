@@ -15,9 +15,17 @@
     "start_date": "2026-11-01",
     "groups": [
       {"id": "muse", "name": "뮤즈", "keywords": ["메타 뮤즈", "Meta Muse"]},
-      {"id": "pickle", "name": "피클", "keywords": ["피클 AI", "피클 에이전트"]},
-      {"id": "muse_pay", "name": "뮤즈 결제", "keywords": ["뮤즈 카카오페이", "뮤즈 결제"]},
-      {"id": "muse_shopping", "name": "뮤즈 쇼핑", "keywords": ["뮤즈 쇼핑"]}
+      {"id": "pickle", "name": "피클", "keywords": ["피클 AI", "피클 에이전트"]}
+    ],
+    "intent_groups": [
+      {"id": "muse_pay", "name": "뮤즈 결제", "keywords": ["뮤즈 카카오페이", "메타 뮤즈 카카오페이", "뮤즈 결제", "메타 뮤즈 결제"]},
+      {"id": "muse_shopping", "name": "뮤즈 쇼핑", "keywords": ["뮤즈 쇼핑", "메타 뮤즈 쇼핑", "뮤즈 무신사", "뮤즈 올리브영", "뮤즈 지마켓", "뮤즈 11번가", "뮤즈 CJ온스타일"]},
+      {"id": "pickle_shopping", "name": "피클 쇼핑·결제", "keywords": ["피클 AI 쇼핑", "피클 AI 결제", "피클 에이전트 결제", "피클 AI 예약", "피클 AI 예매"]},
+      {"id": "muse_ads", "name": "뮤즈 광고", "keywords": ["메타 뮤즈 광고", "뮤즈 AI 광고"]}
+    ],
+    "genders": [
+      {"id": "f", "name": "여성"},
+      {"id": "m", "name": "남성"}
     ],
     "ages": [
       {"id": "20s", "name": "19~29세", "codes": ["3", "4"]},
@@ -33,24 +41,14 @@
     "countries": ["kr", "us", "ca", "gb", "de", "in", "ww"],
     "granularities": ["daily"]
   },
-  "dart": {
-    "filings_from": "20240401",
-    "recent_filings_days": 60,
-    "companies": [
-      {"id": "kakaopay", "name": "카카오페이", "stock_code": "377300"},
-      {"id": "cj", "name": "CJ", "stock_code": "001040"},
-      {"id": "cjenm", "name": "CJ ENM", "stock_code": "035760"},
-      {"id": "socar", "name": "쏘카", "stock_code": "403550"},
-      {"id": "madup", "name": "매드업", "stock_code": "0039P0"}
-    ]
-  },
   "sources": {
     "apple_rss": {"label": "Apple App Store 순위", "public": true, "max_age_days": 1},
+    "apple_reviews": {"label": "App Store 평가 수", "public": true, "max_age_days": 1},
+    "google_play": {"label": "Google Play 평가 수·설치 구간", "public": true, "max_age_days": 1},
     "naver_trend": {"label": "네이버 검색 관심도", "public": true, "max_age_days": 3},
     "wiseapp_public": {"label": "와이즈앱·리테일 DAU (보도 인용)", "public": true, "max_age_days": 3},
     "similarweb": {"label": "Similarweb DAU (유료)", "public": false, "max_age_days": 5},
-    "opendart": {"label": "OpenDART 분기 실적", "public": true, "max_age_days": 185},
-    "company_ir": {"label": "기업 공시·IR 입력값", "public": true, "max_age_days": 185},
+    "reported": {"label": "보도·발표 수치", "public": true, "max_age_days": 14},
     "payments": {"label": "뮤즈 경유 결제 집계", "public": true, "max_age_days": 35},
     "ads": {"label": "뮤즈 광고 집계", "public": true, "max_age_days": 35},
     "recommendations": {"label": "고정 질문 표본 추천률", "public": true, "max_age_days": 14}
@@ -59,16 +57,16 @@
     {"date": "2026-12-10", "title": "뮤즈 한국 출시", "url": "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/"},
     {"date": "2026-12-15", "title": "카카오페이 결제 제휴 발표", "url": "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/"}
   ],
+  "ad_status": {
+    "date": "2026-12-14",
+    "text": "뮤즈 앱 안에서 광고주가 살 수 있는 지면은 아직 없습니다. 메타는 도입 여부와 시기를 밝히지 않았습니다.",
+    "url": "https://www.thekeyword.co/news/meta-muse-10-million-downloads",
+    "test": "11월 24일부터 미국·캐나다에서 광고를 본 이용자가 뮤즈로 저장·구매할 수 있는 제한 시험을 하고 있습니다.",
+    "test_url": "https://bolsteredmedia.com/blogs/insights/meta-muse-cashback-ads-test-cyber-week-2026"
+  },
   "payment_open": {
     "date": null,
     "note": "12월 15일 공식 발표에는 ‘수일 내 적용 예정’으로만 나와 있습니다. 실제 개방일은 아직 확인되지 않았습니다.",
     "url": "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/"
-  },
-  "linkages": [
-    {"company": "kakaopay", "link": "뮤즈 지갑에 카카오페이 결제 연동", "evidence": "공식 제휴 발표", "url": "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/", "watch": "뮤즈 DAU → ‘뮤즈 결제’ 검색 → 뮤즈 경유 결제액", "confirm": "결제서비스 매출"},
-    {"company": "cjenm", "link": "CJ온스타일이 국내 출시 파트너", "evidence": "공식 출시 발표", "url": "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/", "watch": "‘뮤즈 쇼핑’ 검색 → CJ온스타일 추천률", "confirm": "커머스 부문 매출"},
-    {"company": "cj", "link": "CJ올리브영이 국내 출시 파트너", "evidence": "공식 출시 발표", "url": "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/", "watch": "‘뮤즈 쇼핑’ 검색 → CJ올리브영 추천률", "confirm": "CJ올리브영 매출"},
-    {"company": "socar", "link": "쏘카가 국내 출시 파트너", "evidence": "공식 출시 발표", "url": "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/", "watch": "뮤즈 DAU → 뮤즈 경유 예약 유입", "confirm": "카셰어링 매출"},
-    {"company": "madup", "link": "뮤즈 광고와 직접 연결된 자료는 확인되지 않음", "evidence": "미확인", "url": null, "watch": "뮤즈 광고 지면 공개 여부 → 광고주 집계", "confirm": "광고 대행 매출"}
-  ]
+  }
 }

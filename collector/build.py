@@ -14,8 +14,8 @@ OBS_DIR = ROOT / "data" / "observations"
 PRIVATE_DIR = ROOT / "data" / "private"
 STATUS = ROOT / "data" / "status.json"
 OUT = ROOT / "web" / "public" / "data" / "dashboard.json"
-STATUSES = {"observed", "off_chart", "not_listed", "derived", "comparative"}
-AUTOMATIC = {"apple_rss", "naver_trend", "similarweb", "opendart"}
+STATUSES = {"observed", "off_chart", "not_listed"}
+AUTOMATIC = {"apple_rss", "apple_reviews", "google_play", "naver_trend", "similarweb"}
 
 
 def validate_rows(rows: list[dict], cfg: dict) -> list[str]:
@@ -49,8 +49,8 @@ def validate_rows(rows: list[dict], cfg: dict) -> list[str]:
         except ValueError:
             errors.append(f"{where}: 값이 숫자가 아닙니다")
             continue
-        limit = {"app_store_rank": (1, 200), "dau": (0, 1e10)}.get(row["metric"])
-        if row["metric"].startswith("search_index"):
+        limit = {"app_store_rank": (1, 200), "dau": (0, 1e10), "review_count": (0, 1e10), "review_average": (0, 5)}.get(row["metric"])
+        if row["metric"].startswith("search_"):
             limit = (0, 100)
         if not math.isfinite(value) or limit and not limit[0] <= value <= limit[1]:
             errors.append(f"{where}: 허용 범위를 벗어난 값 {value}")
@@ -100,15 +100,14 @@ def build(include_private: bool | None = None) -> Path:
     rows, errors, tables = gather(cfg, include_private)
     if errors:
         raise SystemExit("데이터 검증 실패\n" + "\n".join(errors[:40]))
-    filings = OBS_DIR / "dart_filings.json"
-    config = {k: cfg[k] for k in ("apps", "countries", "events", "payment_open", "linkages")}
-    config |= {"companies": cfg["dart"]["companies"], "search_groups": cfg["naver"]["groups"], "ages": cfg["naver"]["ages"]}
+    config = {k: cfg[k] for k in ("apps", "countries", "events", "payment_open", "ad_status")}
+    config |= {"search_groups": cfg["naver"]["groups"], "intent_groups": cfg["naver"]["intent_groups"],
+               "ages": cfg["naver"]["ages"], "genders": cfg["naver"]["genders"]}
     data = {
         "generated_at": now_iso(), "today": today_kst().isoformat(), "includes_private": include_private,
         "config": config, "sources": source_states(cfg, rows, tables),
         "observations": [{k: v for k, v in r.items() if v != ""} for r in rows],
-        "filings": json.loads(filings.read_text(encoding="utf-8")) if filings.exists() else [],
-        "tables": {k: tables[k] for k in ("payments", "ads", "recommendations")},
+        "tables": {k: tables[k] for k in ("reported", "payments", "ads", "recommendations")},
     }
     atomic_write(OUT, json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(f"화면 데이터 생성: {OUT.relative_to(ROOT)} (관측 {len(rows)}행, 비공개 포함 {include_private})")

@@ -6,10 +6,13 @@ import json
 import sys
 from pathlib import Path
 
-from . import apple, build, dart, naver, similarweb
+from . import app_reviews, apple, build, naver, similarweb
 from .common import ROOT, SourceError, atomic_write, load_env, now_iso, redact, settings
 
-COLLECTORS = {"apple_rss": apple, "naver_trend": naver, "opendart": dart, "similarweb": similarweb}
+COLLECTORS = {
+    "apple_rss": apple, "apple_reviews": app_reviews.Apple, "google_play": app_reviews.Play,
+    "naver_trend": naver, "similarweb": similarweb,
+}
 
 
 def collect(only: list[str] | None = None) -> dict:

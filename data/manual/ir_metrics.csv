@@ -1,6 +1,0 @@
-period_date,company,metric,period_type,value_krw,source_url,note
-2024-12-31,kakaopay,결제서비스 매출,ytd,489989000000,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000607,연간
-2025-12-31,kakaopay,결제서비스 매출,ytd,518135000000,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000607,연간
-2026-06-30,kakaopay,결제서비스 매출,ytd,279793000000,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003101,반기 누적
-2026-09-30,kakaopay,결제서비스 매출,ytd,434536000000,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000607,3분기 누적
-2026-09-30,kakaopay,결제서비스 매출,quarter,154743000000,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000607,3분기 누적에서 반기 누적을 뺀 계산값

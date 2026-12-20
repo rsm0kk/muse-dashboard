@@ -96,25 +96,6 @@ export function onCalendar(s, days) {
   return days.map((d) => map.get(d) ?? null);
 }
 
-/** 분기 실적. 전년 비교는 같은 보고서에 실린 비교값(_prior)을 우선 쓴다. */
-export function quarters(observations, company, metric) {
-  const base = { source: 'opendart', entity: company };
-  const now = series(observations, { ...base, metric, granularity: 'quarter' });
-  const prior = series(observations, { ...base, metric: `${metric}_prior`, granularity: 'quarter' });
-  const priorYtd = series(observations, { ...base, metric: `${metric}_prior`, granularity: 'ytd' });
-  return now.map((p) => {
-    const year = p.date.slice(0, 4);
-    let before = at(prior, p.date)?.value ?? null;
-    if (before === null && p.date.endsWith('12-31')) {
-      const full = at(priorYtd, p.date);
-      const nine = at(priorYtd, `${year}-09-30`);
-      if (full && nine) before = full.value - nine.value;
-    }
-    if (before === null) before = at(now, `${Number(year) - 1}${p.date.slice(4)}`)?.value ?? null;
-    return { ...p, before, yoy: before !== null && before > 0 ? ((p.value - before) / before) * 100 : null };
-  });
-}
-
 /** 고정 질문 표본에서 판매처별 상위 3위 등장률. 추천이 없던 질문도 분모에 넣는다. */
 export function recommendationRates(rows) {
   const groups = new Map();
@@ -149,14 +130,17 @@ export function dailyTotals(rows, field) {
   return [...totals].map(([date, value]) => ({ date, value })).sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/** 순증 거래액(억원) × 실효 수수료율(%). 입력이 비어 있으면 계산하지 않는다. */
-export function sensitivity(tpvEok, feePct, baselineKrw) {
-  if (tpvEok === '' || feePct === '') return null;
-  const tpv = Number(tpvEok);
-  const fee = Number(feePct);
-  if (!Number.isFinite(tpv) || !Number.isFinite(fee) || tpv < 0 || fee < 0) return null;
-  const revenueKrw = tpv * 1e8 * (fee / 100);
-  return { revenueKrw, share: baselineKrw > 0 ? (revenueKrw / baselineKrw) * 100 : null };
+/** 피클 이용자 연령 구성. 보도된 비중끼리 빼서 만들며, 하나라도 없으면 계산하지 않는다. */
+export function ageMix(reported, subject, period) {
+  const get = (metric) => {
+    const r = reported.find((x) => x.metric === metric && x.subject === subject && x.period === period);
+    return r ? Number(r.value) : null;
+  };
+  const [total, twenties, under40, under50] = ['월간 이용자(MAU)', '20대 이용자', '20·30대 비중', '20~40대 비중'].map(get);
+  if ([total, twenties, under40, under50].includes(null) || total <= 0) return null;
+  const share = (twenties / total) * 100;
+  return [['20대', share], ['30대', under40 - share], ['40대', under50 - under40], ['10대·50대 이상', 100 - under50]]
+    .map(([name, value]) => ({ name, value }));
 }
 
 /** 출처 상태. 지연 여부는 보는 시점의 날짜로 판단한다. */

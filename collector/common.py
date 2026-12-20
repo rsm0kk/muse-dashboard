@@ -20,7 +20,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
-SECRET_NAMES = ("NAVER_API_HUB_CLIENT_ID", "NAVER_API_HUB_CLIENT_SECRET", "DART_API_KEY", "SIMILARWEB_API_KEY")
+SECRET_NAMES = ("NAVER_API_HUB_CLIENT_ID", "NAVER_API_HUB_CLIENT_SECRET", "SIMILARWEB_API_KEY")
 
 FIELDS = [
     "metric", "entity", "country", "platform", "granularity", "period_date", "value", "unit",

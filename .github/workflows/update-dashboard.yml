@@ -50,8 +50,7 @@ jobs:
         env:
           NAVER_API_HUB_CLIENT_ID: ${{ secrets.NAVER_API_HUB_CLIENT_ID }}
           NAVER_API_HUB_CLIENT_SECRET: ${{ secrets.NAVER_API_HUB_CLIENT_SECRET }}
-          DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: python -m collector collect --only apple_rss naver_trend opendart
+        run: python -m collector collect --only apple_rss apple_reviews google_play naver_trend
 
       - name: 데이터 검증
         run: python -m collector validate
@@ -78,7 +77,6 @@ jobs:
         env:
           NAVER_API_HUB_CLIENT_ID: ${{ secrets.NAVER_API_HUB_CLIENT_ID }}
           NAVER_API_HUB_CLIENT_SECRET: ${{ secrets.NAVER_API_HUB_CLIENT_SECRET }}
-          DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python -m collector check-public web/dist
 
       - uses: actions/upload-pages-artifact@v5

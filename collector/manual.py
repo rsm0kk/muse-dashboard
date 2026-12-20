@@ -11,22 +11,23 @@ PRIVATE = ROOT / "data" / "private" / "manual"
 
 SCHEMAS = {
     "dau_public": ["entity", "country", "platform", "period_date", "value", "source", "source_url", "note"],
-    "ir_metrics": ["period_date", "company", "metric", "period_type", "value_krw", "source_url", "note"],
+    "reported": ["topic", "metric", "subject", "country", "period", "period_date", "value", "unit", "publisher", "source_url", "note"],
     "payments": ["period_date", "merchant", "channel", "paid_orders", "refund_orders", "net_tpv_krw", "source_url"],
     "ads": ["period_date", "advertiser", "placement", "impressions", "clicks", "spend_krw", "source_url"],
     "recommendations": ["period_date", "app", "sample_set", "question_id", "category", "rank", "seller", "has_product_link"],
 }
 KEYS = {
     "dau_public": ["source", "entity", "country", "platform", "period_date"],
-    "ir_metrics": ["period_date", "company", "metric", "period_type"],
+    "reported": ["metric", "subject", "country", "period", "publisher"],
     "payments": ["period_date", "merchant", "channel"],
     "ads": ["period_date", "advertiser", "placement"],
     "recommendations": ["period_date", "app", "sample_set", "question_id", "rank"],
 }
+TOPICS = ("users", "shopping", "ads")
 NONNEGATIVE = {
     "dau_public": ["value"], "payments": ["paid_orders", "refund_orders"], "ads": ["impressions", "clicks", "spend_krw"],
 }
-INTEGER = {"ir_metrics": ["value_krw"], "payments": ["net_tpv_krw"]}  # 음수 허용
+INTEGER = {"payments": ["net_tpv_krw"]}  # 음수 허용
 
 
 def check(name: str, rows: list[dict], header: list[str] | None, cfg: dict) -> list[str]:
@@ -34,7 +35,6 @@ def check(name: str, rows: list[dict], header: list[str] | None, cfg: dict) -> l
         return [f"{name}: 열 이름이 다릅니다. 필요한 열: {','.join(SCHEMAS[name])}"]
     errors, seen = [], set()
     apps = {a["id"] for a in cfg["apps"]}
-    companies = {c["id"] for c in cfg["dart"]["companies"]}
     for n, row in enumerate(rows, 2):
         def fail(message):
             errors.append(f"{name} {n}행: {message}")
@@ -59,11 +59,16 @@ def check(name: str, rows: list[dict], header: list[str] | None, cfg: dict) -> l
                 fail("설정에 없는 앱입니다")
             if row["source"] not in cfg["sources"]:
                 fail("설정에 없는 출처입니다")
-        elif name == "ir_metrics":
-            if row["company"] not in companies:
-                fail("설정에 없는 회사입니다")
-            if row["period_type"] not in ("quarter", "ytd"):
-                fail("period_type 은 quarter 또는 ytd 여야 합니다")
+        elif name == "reported":
+            if row["topic"] not in TOPICS:
+                fail(f"topic 은 {', '.join(TOPICS)} 중 하나여야 합니다")
+            if not all(row[c] for c in ("metric", "subject", "country", "period", "unit", "publisher")):
+                fail("지표·대상·국가·기간·단위·조사기관이 모두 필요합니다")
+            try:
+                if not 0 <= float(row["value"]) < 1e12:
+                    raise ValueError
+            except ValueError:
+                fail("value 는 0 이상의 숫자여야 합니다")
         elif name == "payments" and row["channel"] != "muse":
             fail("뮤즈 채널(muse)로 식별된 결제만 넣을 수 있습니다")
         elif name == "ads" and not row["placement"].startswith("muse"):
@@ -107,9 +112,4 @@ def to_observations(name: str, rows: list[dict]) -> list[dict]:
         return [obs(metric="dau", entity=r["entity"], country=r["country"], platform=r["platform"], granularity="day",
                     period_date=r["period_date"], value=r["value"], unit="명", source=r["source"],
                     source_url=r["source_url"], fetched_at="", note=r["note"]) for r in rows]
-    if name == "ir_metrics":
-        return [obs(metric=r["metric"], entity=r["company"], country="kr", granularity=r["period_type"],
-                    period_date=r["period_date"], value=r["value_krw"], unit="원", source="company_ir",
-                    source_url=r["source_url"], fetched_at="", note=r["note"],
-                    status="derived" if "계산" in r["note"] else "observed") for r in rows]
     return []
