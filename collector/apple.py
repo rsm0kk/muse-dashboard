@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from email.utils import parsedate_to_datetime
 
-from .common import KST, ROOT, SourceError, get_json, obs, upsert
+from .common import KST, ROOT, SourceError, apps_in, get_json, obs, upsert
 
 FEED = "https://rss.marketingtools.apple.com/api/v2/{country}/apps/top-free/100/apps.json"
 LOOKUP = "https://itunes.apple.com/lookup"
@@ -52,7 +52,7 @@ def collect(cfg: dict, path=PATH) -> dict:
     for country in (c["code"] for c in cfg["countries"]):
         try:
             payload = get_json("GET", FEED.format(country=country))
-            rows = parse_feed(payload, country, cfg["apps"], lambda app: lookup(app, country))
+            rows = parse_feed(payload, country, apps_in(cfg, country), lambda app: lookup(app, country))
             changed += upsert(path, rows)
             done.append(country)
             print(f"  {country}: " + ", ".join(f"{r['entity']}={r['value'] or r['status']}" for r in rows)

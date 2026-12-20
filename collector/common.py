@@ -63,6 +63,11 @@ def settings() -> dict:
     return json.loads((ROOT / "config" / "settings.json").read_text(encoding="utf-8"))
 
 
+def apps_in(cfg: dict, country: str) -> list[dict]:
+    """뮤즈·피클은 모든 국가, 나머지 AI 앱은 한국 장터만 추적한다."""
+    return cfg["apps"] + (cfg["agent_apps"] if country == "kr" else [])
+
+
 def now_iso() -> str:
     return datetime.now(KST).isoformat(timespec="seconds")
 

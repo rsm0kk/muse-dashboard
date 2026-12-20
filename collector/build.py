@@ -15,7 +15,7 @@ PRIVATE_DIR = ROOT / "data" / "private"
 STATUS = ROOT / "data" / "status.json"
 OUT = ROOT / "web" / "public" / "data" / "dashboard.json"
 STATUSES = {"observed", "off_chart", "not_listed"}
-AUTOMATIC = {"apple_rss", "apple_reviews", "google_play", "naver_trend", "similarweb"}
+AUTOMATIC = {"apple_rss", "apple_reviews", "google_play", "forter", "naver_trend", "similarweb"}
 
 
 def validate_rows(rows: list[dict], cfg: dict) -> list[str]:
@@ -49,7 +49,8 @@ def validate_rows(rows: list[dict], cfg: dict) -> list[str]:
         except ValueError:
             errors.append(f"{where}: 값이 숫자가 아닙니다")
             continue
-        limit = {"app_store_rank": (1, 200), "dau": (0, 1e10), "review_count": (0, 1e10), "review_average": (0, 5)}.get(row["metric"])
+        limit = {"app_store_rank": (1, 200), "dau": (0, 1e10), "review_count": (0, 1e10), "review_average": (0, 5),
+                 "agent_order_share": (0, 100), "agent_asia_share": (0, 100), "agent_orders_index": (0, 1e5)}.get(row["metric"])
         if row["metric"].startswith("search_"):
             limit = (0, 100)
         if not math.isfinite(value) or limit and not limit[0] <= value <= limit[1]:
@@ -100,7 +101,8 @@ def build(include_private: bool | None = None) -> Path:
     rows, errors, tables = gather(cfg, include_private)
     if errors:
         raise SystemExit("데이터 검증 실패\n" + "\n".join(errors[:40]))
-    config = {k: cfg[k] for k in ("apps", "countries", "events", "payment_open", "ad_status")}
+    config = {k: cfg[k] for k in ("apps", "agent_apps", "order_agents", "verticals", "countries", "events", "shopping_events",
+                                   "payment_open", "ad_status")}
     config |= {"search_groups": cfg["naver"]["groups"], "intent_groups": cfg["naver"]["intent_groups"],
                "ages": cfg["naver"]["ages"], "genders": cfg["naver"]["genders"]}
     data = {

@@ -6,12 +6,12 @@ import json
 import sys
 from pathlib import Path
 
-from . import app_reviews, apple, build, naver, similarweb
+from . import app_reviews, apple, build, forter, naver, similarweb
 from .common import ROOT, SourceError, atomic_write, load_env, now_iso, redact, settings
 
 COLLECTORS = {
     "apple_rss": apple, "apple_reviews": app_reviews.Apple, "google_play": app_reviews.Play,
-    "naver_trend": naver, "similarweb": similarweb,
+    "forter": forter, "naver_trend": naver, "similarweb": similarweb,
 }
 
 

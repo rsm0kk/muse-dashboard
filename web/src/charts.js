@@ -102,14 +102,14 @@ function options({ unit, labels, tick, tooltipLabel, tooltipFooter, y = {}, titl
 }
 
 /** items: [{name, color, points}]. 결측일은 null 이라 선이 이어지지 않는다. */
-export function lineChart(id, { days, items, unit, format, source, events = [], y }) {
+export function lineChart(id, { days, items, unit, format, source, events = [], y, weekly = false }) {
   const canvas = document.getElementById(id);
   if (!canvas) return;
   const placed = items.map((s) => ({ ...s, cells: onCalendar(s.points, days) }));
   const dense = days.length > 45;
   const config = options({
     unit, y, labels: days, tick: (v) => format(v, true),
-    title: (i) => days[i],
+    title: (i) => `${days[i]}${weekly ? ' 시작 주' : ''}`,
     tooltipLabel: (c) => {
       const p = placed[c.datasetIndex].cells[c.dataIndex];
       return p ? ` ${placed[c.datasetIndex].name}  ${format(p.value)}` : '';

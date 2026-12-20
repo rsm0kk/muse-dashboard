@@ -3,6 +3,29 @@
     {"id": "muse", "name": "뮤즈", "ios": "6760173601", "android": "com.facebook.aura", "similarweb_unified_id": null},
     {"id": "pickle", "name": "피클", "ios": "6795790129", "android": "com.pickle.client", "similarweb_unified_id": null}
   ],
+  "agent_apps": [
+    {"id": "bird", "name": "버드", "maker": "네이버", "kind": "에이전트 앱", "ios": "6838129845"},
+    {"id": "claude_duet", "name": "클로드 듀엣", "maker": "앤트로픽", "kind": "에이전트 앱", "ios": "6803276000"},
+    {"id": "adot_all", "name": "에이닷올", "maker": "SK텔레콤", "kind": "에이전트 앱", "ios": "1615345993"},
+    {"id": "ium_cube", "name": "이음큐브", "maker": "다음", "kind": "에이전트 앱", "ios": "6824723650"},
+    {"id": "gemini", "name": "제미나이", "maker": "구글", "kind": "일반 AI 앱", "ios": "6477489729"},
+    {"id": "chatgpt", "name": "챗GPT", "maker": "오픈AI", "kind": "일반 AI 앱", "ios": "6448311069"}
+  ],
+  "order_agents": [
+    {"id": "all_agents", "name": "전체 에이전트"},
+    {"id": "muse", "name": "뮤즈"},
+    {"id": "chatgpt", "name": "챗GPT"},
+    {"id": "grok", "name": "그록"},
+    {"id": "instinct", "name": "인스팅트"},
+    {"id": "claude_duet", "name": "클로드 듀엣"},
+    {"id": "google", "name": "구글"}
+  ],
+  "verticals": [
+    {"id": "travel", "name": "여행"},
+    {"id": "physical", "name": "일반 상품"},
+    {"id": "digital", "name": "디지털 상품"},
+    {"id": "food_delivery", "name": "음식 배달"}
+  ],
   "countries": [
     {"code": "kr", "name": "한국"},
     {"code": "us", "name": "미국"},
@@ -45,6 +68,7 @@
     "apple_rss": {"label": "Apple App Store 순위", "public": true, "max_age_days": 1},
     "apple_reviews": {"label": "App Store 평가 수", "public": true, "max_age_days": 1},
     "google_play": {"label": "Google Play 평가 수·설치 구간", "public": true, "max_age_days": 1},
+    "forter": {"label": "Forter 에이전트 주문", "public": true, "max_age_days": 3},
     "naver_trend": {"label": "네이버 검색 관심도", "public": true, "max_age_days": 3},
     "wiseapp_public": {"label": "와이즈앱·리테일 DAU (보도 인용)", "public": true, "max_age_days": 3},
     "similarweb": {"label": "Similarweb DAU (유료)", "public": false, "max_age_days": 5},
@@ -56,6 +80,10 @@
   "events": [
     {"date": "2026-12-10", "title": "뮤즈 한국 출시", "url": "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/"},
     {"date": "2026-12-15", "title": "카카오페이 결제 제휴 발표", "url": "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/"}
+  ],
+  "shopping_events": [
+    {"date": "2026-11-27", "title": "블랙프라이데이", "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record"},
+    {"date": "2026-11-30", "title": "사이버먼데이", "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record"}
   ],
   "ad_status": {
     "date": "2026-12-14",

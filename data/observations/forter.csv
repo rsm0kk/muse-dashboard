@@ -1,0 +1,697 @@
+metric,entity,country,platform,granularity,period_date,value,unit,source,source_url,observed_at,fetched_at,status,sample_size,note
+agent_asia_share,all_agents,ww,,day,2026-12-19,5.5,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,최근 90일
+agent_asia_share,muse,ww,,day,2026-12-19,7.71,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,최근 90일
+agent_order_share,chatgpt,ww,,week,2026-09-21,33.47,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-09-28,37.51,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-10-05,31.77,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-10-12,31.97,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-10-19,27.25,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-10-26,24.48,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-11-02,24.1,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-11-09,22.96,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-11-16,19.23,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-11-23,18.5,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-11-30,16.19,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-12-07,15.37,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,chatgpt,ww,,week,2026-12-14,15.56,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,집계 중
+agent_order_share,claude_duet,ww,,week,2026-09-21,0.0,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-09-28,0.0,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-10-05,0.0,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-10-12,0.0,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-10-19,0.07,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-10-26,0.24,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-11-02,0.21,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-11-09,0.58,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-11-16,0.75,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-11-23,0.65,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-11-30,0.86,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-12-07,1.74,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,claude_duet,ww,,week,2026-12-14,2.65,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,집계 중
+agent_order_share,google,ww,,week,2026-09-21,2.99,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-09-28,2.98,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-10-05,2.53,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-10-12,2.97,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-10-19,1.92,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-10-26,1.57,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-11-02,1.83,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-11-09,2.07,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-11-16,1.71,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-11-23,1.43,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-11-30,1.32,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-12-07,1.69,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,google,ww,,week,2026-12-14,1.71,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,집계 중
+agent_order_share,grok,ww,,week,2026-09-21,3.88,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-09-28,5.71,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-10-05,3.68,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-10-12,8.64,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-10-19,12.87,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-10-26,20.21,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-11-02,19.0,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-11-09,15.73,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-11-16,24.32,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-11-23,19.56,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-11-30,21.05,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-12-07,23.75,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,grok,ww,,week,2026-12-14,21.66,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,집계 중
+agent_order_share,instinct,ww,,week,2026-09-21,7.24,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-09-28,10.59,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-10-05,16.81,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-10-12,16.01,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-10-19,13.42,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-10-26,8.33,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-11-02,6.56,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-11-09,5.41,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-11-16,7.92,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-11-23,9.61,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-11-30,9.23,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-12-07,8.99,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,instinct,ww,,week,2026-12-14,7.15,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,집계 중
+agent_order_share,muse,ww,,week,2026-09-21,52.5,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-09-28,43.29,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-10-05,45.27,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-10-12,40.43,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-10-19,44.49,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-10-26,45.21,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-11-02,48.33,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-11-09,53.28,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-11-16,46.17,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-11-23,50.3,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-11-30,51.4,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-12-07,48.49,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_share,muse,ww,,week,2026-12-14,51.33,%,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,집계 중
+agent_order_value,all_agents,ww,,week,2026-09-21,211.09,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,all_agents,ww,,week,2026-09-28,213.6,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,all_agents,ww,,week,2026-10-05,214.63,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,all_agents,ww,,week,2026-10-12,229.46,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,all_agents,ww,,week,2026-10-19,222.65,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,all_agents,ww,,week,2026-10-26,243.89,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,all_agents,ww,,week,2026-11-02,233.89,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,all_agents,ww,,week,2026-11-09,227.65,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,all_agents,ww,,week,2026-11-16,245.62,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,all_agents,ww,,week,2026-11-23,257.12,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,all_agents,ww,,week,2026-11-30,240.15,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,all_agents,ww,,week,2026-12-07,214.85,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-09-21,195.13,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-09-28,192.53,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-10-05,202.16,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-10-12,225.08,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-10-19,223.98,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-10-26,217.31,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-11-02,219.5,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-11-09,223.04,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-11-16,233.48,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-11-23,249.96,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-11-30,235.13,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value,muse,ww,,week,2026-12-07,191.88,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,
+agent_order_value_90d,digital,ww,,day,2026-12-19,139.43,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,최근 90일
+agent_order_value_90d,food_delivery,ww,,day,2026-12-19,121.61,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,최근 90일
+agent_order_value_90d,physical,ww,,day,2026-12-19,242.03,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,최근 90일
+agent_order_value_90d,travel,ww,,day,2026-12-19,513.83,달러,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,최근 90일
+agent_orders_index,all_agents,ww,,day,2026-09-27,1.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-09-28,1.076,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-09-29,1.121,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-09-30,1.138,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-01,1.15,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-02,1.135,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-03,1.106,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-04,1.038,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-05,1.019,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-06,1.065,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-07,1.149,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-08,1.175,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-09,1.179,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-10,1.183,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-11,1.217,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-12,1.208,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-13,1.135,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-14,1.019,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-15,0.982,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-16,0.975,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-17,0.951,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-18,0.957,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-19,0.987,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-20,1.023,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-21,1.077,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-22,1.138,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-23,1.218,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-24,1.319,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-25,1.39,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-26,1.428,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-27,1.473,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-28,1.495,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-29,1.522,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-30,1.539,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-10-31,1.555,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-01,1.582,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-02,1.645,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-03,1.698,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-04,1.732,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-05,1.767,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-06,1.796,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-07,1.828,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-08,1.867,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-09,1.894,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-10,1.909,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-11,1.988,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-12,2.041,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-13,2.057,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-14,2.076,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-15,2.121,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-16,2.191,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-17,2.276,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-18,2.35,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-19,2.534,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-20,2.742,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-21,2.941,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-22,3.131,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-23,3.295,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-24,3.549,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-25,3.864,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-26,4.145,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-27,5.137,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-28,5.906,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-29,6.424,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-11-30,7.154,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-01,7.649,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-02,7.676,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-03,7.626,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-04,6.87,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-05,6.336,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-06,6.025,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-07,5.498,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-08,5.101,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-09,5.065,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-10,5.091,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-11,5.112,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-12,5.225,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-13,5.346,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-14,5.468,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-15,5.63,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-16,5.843,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-17,5.94,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-18,6.06,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,all_agents,ww,,day,2026-12-19,6.086,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-09-27,0.335,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-09-28,0.337,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-09-29,0.347,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-09-30,0.358,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-01,0.369,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-02,0.377,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-03,0.388,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-04,0.389,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-05,0.399,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-06,0.412,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-07,0.458,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-08,0.449,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-09,0.433,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-10,0.411,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-11,0.387,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-12,0.363,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-13,0.329,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-14,0.261,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-15,0.251,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-16,0.263,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-17,0.277,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-18,0.306,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-19,0.327,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-20,0.348,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-21,0.367,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-22,0.384,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-23,0.384,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-24,0.381,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-25,0.379,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-26,0.372,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-27,0.377,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-28,0.379,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-29,0.375,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-30,0.378,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-10-31,0.385,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-01,0.387,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-02,0.401,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-03,0.406,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-04,0.414,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-05,0.429,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-06,0.439,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-07,0.443,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-08,0.45,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-09,0.455,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-10,0.46,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-11,0.464,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-12,0.466,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-13,0.472,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-14,0.482,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-15,0.487,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-16,0.494,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-17,0.508,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-18,0.52,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-19,0.546,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-20,0.564,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-21,0.577,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-22,0.602,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-23,0.626,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-24,0.658,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-25,0.706,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-26,0.751,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-27,0.952,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-28,1.101,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-29,1.188,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-11-30,1.319,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-01,1.422,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-02,1.404,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-03,1.37,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-04,1.18,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-05,1.043,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-06,0.975,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-07,0.859,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-08,0.751,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-09,0.75,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-10,0.77,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-11,0.783,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-12,0.809,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-13,0.821,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-14,0.844,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-15,0.867,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-16,0.911,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-17,0.91,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-18,0.934,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,chatgpt,ww,,day,2026-12-19,0.949,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-09-27,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-09-28,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-09-29,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-09-30,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-01,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-02,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-03,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-04,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-05,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-06,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-07,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-08,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-09,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-10,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-11,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-12,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-13,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-14,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-15,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-16,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-17,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-18,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-19,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-20,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-21,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-22,0.0,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-23,0.001,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-24,0.001,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-25,0.001,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-26,0.001,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-27,0.002,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-28,0.002,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-29,0.003,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-30,0.003,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-10-31,0.003,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-01,0.004,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-02,0.003,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-03,0.003,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-04,0.003,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-05,0.003,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-06,0.003,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-07,0.004,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-08,0.004,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-09,0.005,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-10,0.006,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-11,0.007,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-12,0.008,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-13,0.009,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-14,0.01,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-15,0.012,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-16,0.013,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-17,0.014,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-18,0.015,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-19,0.018,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-20,0.019,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-21,0.022,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-22,0.023,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-23,0.024,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-24,0.025,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-25,0.027,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-26,0.03,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-27,0.037,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-28,0.04,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-29,0.042,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-11-30,0.048,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-01,0.052,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-02,0.053,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-03,0.054,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-04,0.051,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-05,0.051,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-06,0.052,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-07,0.052,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-08,0.049,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-09,0.051,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-10,0.052,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-11,0.062,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-12,0.076,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-13,0.093,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-14,0.105,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-15,0.126,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-16,0.14,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-17,0.155,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-18,0.161,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,claude_duet,ww,,day,2026-12-19,0.162,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-09-27,0.03,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-09-28,0.031,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-09-29,0.031,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-09-30,0.03,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-01,0.032,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-02,0.033,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-03,0.032,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-04,0.031,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-05,0.03,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-06,0.032,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-07,0.032,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-08,0.03,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-09,0.03,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-10,0.03,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-11,0.031,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-12,0.031,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-13,0.031,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-14,0.031,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-15,0.031,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-16,0.031,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-17,0.032,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-18,0.028,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-19,0.028,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-20,0.027,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-21,0.026,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-22,0.026,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-23,0.025,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-24,0.024,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-25,0.027,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-26,0.027,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-27,0.025,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-28,0.024,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-29,0.024,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-30,0.026,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-10-31,0.026,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-01,0.025,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-02,0.026,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-03,0.028,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-04,0.03,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-05,0.03,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-06,0.03,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-07,0.032,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-08,0.034,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-09,0.032,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-10,0.035,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-11,0.038,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-12,0.039,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-13,0.041,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-14,0.042,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-15,0.044,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-16,0.048,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-17,0.046,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-18,0.046,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-19,0.047,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-20,0.048,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-21,0.051,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-22,0.054,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-23,0.057,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-24,0.06,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-25,0.063,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-26,0.065,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-27,0.079,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-28,0.088,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-29,0.092,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-11-30,0.096,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-01,0.102,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-02,0.102,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-03,0.104,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-04,0.093,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-05,0.084,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-06,0.08,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-07,0.077,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-08,0.076,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-09,0.078,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-10,0.079,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-11,0.082,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-12,0.088,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-13,0.091,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-14,0.088,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-15,0.088,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-16,0.094,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-17,0.099,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-18,0.101,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,google,ww,,day,2026-12-19,0.102,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-09-27,0.039,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-09-28,0.048,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-09-29,0.049,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-09-30,0.049,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-01,0.064,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-02,0.063,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-03,0.061,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-04,0.059,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-05,0.05,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-06,0.051,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-07,0.05,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-08,0.036,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-09,0.038,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-10,0.04,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-11,0.045,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-12,0.047,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-13,0.056,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-14,0.061,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-15,0.071,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-16,0.086,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-17,0.087,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-18,0.083,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-19,0.077,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-20,0.066,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-21,0.079,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-22,0.095,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-23,0.111,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-24,0.143,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-25,0.179,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-26,0.214,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-27,0.253,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-28,0.266,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-29,0.282,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-30,0.299,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-10-31,0.304,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-01,0.32,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-02,0.342,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-03,0.359,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-04,0.375,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-05,0.384,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-06,0.38,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-07,0.373,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-08,0.355,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-09,0.355,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-10,0.334,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-11,0.349,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-12,0.369,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-13,0.343,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-14,0.314,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-15,0.334,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-16,0.369,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-17,0.426,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-18,0.457,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-19,0.503,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-20,0.597,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-21,0.697,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-22,0.761,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-23,0.785,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-24,0.814,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-25,0.858,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-26,0.892,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-27,1.043,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-28,1.175,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-29,1.256,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-11-30,1.378,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-01,1.466,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-02,1.481,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-03,1.477,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-04,1.367,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-05,1.293,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-06,1.269,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-07,1.218,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-08,1.19,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-09,1.201,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-10,1.244,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-11,1.265,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-12,1.273,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-13,1.269,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-14,1.292,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-15,1.301,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-16,1.332,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-17,1.327,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-18,1.317,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,grok,ww,,day,2026-12-19,1.306,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-09-27,0.072,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-09-28,0.072,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-09-29,0.078,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-09-30,0.079,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-01,0.085,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-02,0.093,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-03,0.101,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-04,0.11,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-05,0.121,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-06,0.148,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-07,0.173,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-08,0.185,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-09,0.189,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-10,0.192,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-11,0.205,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-12,0.212,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-13,0.201,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-14,0.193,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-15,0.188,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-16,0.173,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-17,0.163,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-18,0.153,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-19,0.152,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-20,0.15,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-21,0.15,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-22,0.153,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-23,0.17,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-24,0.185,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-25,0.187,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-26,0.184,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-27,0.175,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-28,0.169,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-29,0.164,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-30,0.155,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-10-31,0.142,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-01,0.132,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-02,0.13,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-03,0.138,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-04,0.127,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-05,0.117,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-06,0.117,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-07,0.119,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-08,0.122,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-09,0.115,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-10,0.105,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-11,0.109,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-12,0.108,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-13,0.109,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-14,0.113,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-15,0.115,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-16,0.117,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-17,0.118,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-18,0.131,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-19,0.161,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-20,0.186,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-21,0.214,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-22,0.248,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-23,0.285,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-24,0.329,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-25,0.352,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-26,0.381,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-27,0.491,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-28,0.559,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-29,0.617,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-11-30,0.688,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-01,0.72,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-02,0.738,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-03,0.74,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-04,0.652,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-05,0.594,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-06,0.556,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-07,0.508,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-08,0.485,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-09,0.496,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-10,0.5,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-11,0.497,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-12,0.502,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-13,0.481,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-14,0.463,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-15,0.455,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-16,0.436,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-17,0.421,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-18,0.424,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,instinct,ww,,day,2026-12-19,0.424,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-09-27,0.525,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-09-28,0.589,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-09-29,0.617,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-09-30,0.622,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-01,0.601,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-02,0.571,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-03,0.524,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-04,0.449,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-05,0.419,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-06,0.422,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-07,0.439,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-08,0.475,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-09,0.49,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-10,0.512,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-11,0.551,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-12,0.556,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-13,0.519,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-14,0.474,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-15,0.442,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-16,0.422,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-17,0.392,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-18,0.387,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-19,0.403,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-20,0.433,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-21,0.455,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-22,0.48,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-23,0.528,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-24,0.586,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-25,0.618,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-26,0.63,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-27,0.641,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-28,0.655,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-29,0.674,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-30,0.678,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-10-31,0.694,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-01,0.715,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-02,0.742,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-03,0.764,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-04,0.782,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-05,0.804,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-06,0.828,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-07,0.857,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-08,0.902,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-09,0.933,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-10,0.971,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-11,1.022,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-12,1.053,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-13,1.085,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-14,1.117,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-15,1.13,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-16,1.152,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-17,1.166,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-18,1.183,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-19,1.262,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-20,1.329,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-21,1.383,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-22,1.446,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-23,1.521,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-24,1.664,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-25,1.859,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-26,2.028,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-27,2.538,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-28,2.945,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-29,3.231,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-11-30,3.628,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-01,3.89,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-02,3.902,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-03,3.885,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-04,3.532,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-05,3.274,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-06,3.097,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-07,2.788,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-08,2.553,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-09,2.492,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-10,2.449,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-11,2.424,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-12,2.479,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-13,2.592,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-14,2.677,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-15,2.794,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-16,2.931,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-17,3.029,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-18,3.126,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1
+agent_orders_index,muse,ww,,day,2026-12-19,3.147,배,forter,https://ai.forter.com/agentic-commerce,2026-12-20T17:39:16+09:00,2026-12-20T17:39:16+09:00,observed,,2026-09-21~2026-09-27 전체 에이전트 하루 평균 = 1

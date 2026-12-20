@@ -25,12 +25,6 @@ users,하루 이용자(DAU),뮤즈,us,10.16,2026-10-16,2500000,명,센서타워,
 users,하루 이용자(DAU),뮤즈,ww,12.8로 끝난 주,2026-12-08,6900000,명,센서타워,https://www.kentertechhub.com/meta-muse-growth/,전주와 같은 수준
 users,누적 다운로드,뮤즈,ww,출시~10.17,2026-10-17,10900000,건,센서타워,https://ppc.land/metas-muse-gains-10-million-us-downloads-in-40-days-sensor-tower-finds/,미국 비중 94%
 users,누적 다운로드,뮤즈,ww,출시 3개월,2026-12-14,35200000,건,센서타워,https://www.kentertechhub.com/meta-muse-growth/,기준일은 기사 게재일
-shopping,AI 에이전트 주문 점유율,뮤즈,해외,11.22로 끝난 주,2026-11-22,51,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용. 산출 방법은 공개되지 않음
-shopping,AI 에이전트 주문 점유율,그록,해외,11.22로 끝난 주,2026-11-22,24,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용. 산출 방법은 공개되지 않음
-shopping,AI 에이전트 주문 점유율,챗GPT,해외,11.22로 끝난 주,2026-11-22,22,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용. 산출 방법은 공개되지 않음
-shopping,AI 에이전트 주문 점유율,구글·인스팅트,해외,11.22로 끝난 주,2026-11-22,3,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용. 산출 방법은 공개되지 않음
-shopping,AI 에이전트 주문 점유율(90일),뮤즈,해외,11.23까지 90일,2026-11-23,45,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용
-shopping,AI 에이전트 결제액 점유율(90일),뮤즈,해외,11.23까지 90일,2026-11-23,43,%,Forter,https://aiweekly.co/alerts/metas-muse-took-51-of-ai-agent-shopping-orders-last-week,CNBC 보도 인용
 shopping,주간 이용자 중 쇼핑 이용 비중,뮤즈,해외,10.21 발표,2026-10-21,25,% 이상,메타,https://finance.biggo.com/news/11861deb-150d-44c4-86f6-be6ffd96eb34,미국·캐나다 서비스 기간의 발표
 shopping,평균 주문 금액,뮤즈,해외,10.21 발표,2026-10-21,200,달러 이상,메타,https://finance.biggo.com/news/11861deb-150d-44c4-86f6-be6ffd96eb34,여행 예약 포함
 shopping,앱 안 결제 순매출(누적),뮤즈,ww,9월 이후,2026-12-14,3100000,달러,센서타워,https://www.kentertechhub.com/meta-muse-growth/,유료 요금제 등 앱 안 결제. 쇼핑 거래액이 아님
@@ -44,3 +38,35 @@ ads,다운로드 유입 경로,디스플레이 광고,ww,출시 3개월,2026-12-
 ads,다운로드 유입 경로,자연 유입,ww,출시 3개월,2026-12-14,22,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
 ads,다운로드 유입 경로,검색 광고,ww,출시 3개월,2026-12-14,15,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
 ads,뮤즈 광고 중 메타 지면 노출 비중,뮤즈,해외,2026년 누적,2026-12-14,51,%,센서타워,https://www.kentertechhub.com/meta-muse-growth/,
+shopping,건당 주문 금액 비교,에이전트 주문,ww,2026년 연말 성수기,2026-12-19,223,달러,Forter,https://ai.forter.com/agentic-bfcm,Forter 고객사 거래. 업종 구성이 달라 같은 상품의 가격 비교가 아님. 기준일은 페이지 갱신일
+shopping,건당 주문 금액 비교,직접 구매,ww,2026년 연말 성수기,2026-12-19,99,달러,Forter,https://ai.forter.com/agentic-bfcm,Forter 고객사 거래. 업종 구성이 달라 같은 상품의 가격 비교가 아님. 기준일은 페이지 갱신일
+shopping,AI 유입 방문의 우위,구매 전환율,us,2026 사이버먼데이,2026-11-30,72,% 높음,어도비,https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record,AI 링크로 들어온 방문을 그 밖의 방문(소셜·이메일·유료 검색 등)과 비교
+shopping,AI 유입 방문의 우위,구매 전환율,us,2025 사이버먼데이,2025-12-01,17,% 높음,어도비,https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record,2026년 발표에 함께 실린 전년 값
+shopping,AI 유입 방문의 우위,방문당 매출,us,2026 사이버먼데이,2026-11-30,103,% 높음,어도비,https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record,AI 링크로 들어온 방문을 그 밖의 방문(소셜·이메일·유료 검색 등)과 비교
+shopping,AI 유입 방문의 우위,방문당 매출,us,2025 사이버먼데이,2025-12-01,35,% 높음,어도비,https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record,2026년 발표에 함께 실린 전년 값
+shopping,AI 유입 방문의 우위,둘러본 시간,us,2026 사이버먼데이,2026-11-30,94,% 높음,어도비,https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record,AI 링크로 들어온 방문을 그 밖의 방문(소셜·이메일·유료 검색 등)과 비교
+shopping,AI 유입 방문의 우위,둘러본 시간,us,2025 사이버먼데이,2025-12-01,36,% 높음,어도비,https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record,2026년 발표에 함께 실린 전년 값
+shopping,AI 유입 방문의 우위,방문당 본 페이지,us,2026 사이버먼데이,2026-11-30,47,% 높음,어도비,https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record,AI 링크로 들어온 방문을 그 밖의 방문(소셜·이메일·유료 검색 등)과 비교
+shopping,AI 유입 방문의 우위,방문당 본 페이지,us,2025 사이버먼데이,2025-12-01,2,% 높음,어도비,https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record,2026년 발표에 함께 실린 전년 값
+shopping,AI 유입 방문의 우위,장바구니에 담을 확률,us,2026 사이버먼데이,2026-11-30,67,% 높음,어도비,https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record,AI 링크로 들어온 방문을 그 밖의 방문(소셜·이메일·유료 검색 등)과 비교
+shopping,AI 유입 방문 증가율,미국 소매 사이트,us,2026 사이버먼데이,2026-11-30,91,%,어도비,https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record,전년 대비
+shopping,브랜드 에이전트 이용 고객의 건당 지출,고객,ww,2026 사이버위크,2026-11-30,54,% 높음,세일즈포스,https://www.salesforce.com/news/?p=97369,이용하지 않은 고객 대비. 주문 한 건당 금액
+shopping,브랜드 에이전트 도입사의 매출 성장 속도,판매사,ww,2026 사이버위크,2026-11-30,69,% 높음,세일즈포스,https://www.salesforce.com/news/?p=97369,도입하지 않은 판매사 대비. 에이전트를 파는 회사의 발표
+shopping,AI 이용 고객의 결제 금액,고객,ww,2026 사이버위크,2026-11-30,27,% 높음,세일즈포스,https://www.salesforce.com/news/?p=97369,기존 방식으로 쇼핑한 고객 대비
+shopping,개인 에이전트 사용 경험,쇼핑객,ww,2026 사이버위크,2026-11-30,31,%,세일즈포스,https://www.salesforce.com/news/?p=97369,뮤즈·닷츠 같은 개인 에이전트를 써 봤다는 응답
+shopping,AI 도구로 쇼핑을 시작한 비중,쇼핑객,ww,2026 사이버위크,2026-11-30,20,%,세일즈포스,https://www.salesforce.com/news/?p=97369,5명 중 1명으로 발표
+shopping,온라인 주문 중 에이전트가 끝낸 비중,미국 온라인 주문,us,2026년 2분기,2026-06-30,0.27,%,First Page Sage,https://firstpagesage.com/seo-blog/agentic-commerce-statistics/,49개 브랜드 자료를 미국 통계에 맞춘 추정치
+shopping,온라인 주문 중 에이전트가 끝낸 비중,미국 온라인 주문,us,2026년 3분기,2026-09-30,0.68,%,First Page Sage,https://firstpagesage.com/seo-blog/agentic-commerce-statistics/,49개 브랜드 자료를 미국 통계에 맞춘 추정치
+shopping,온라인 주문 중 에이전트가 끝낸 비중,미국 온라인 주문,us,2026년 11월,2026-11-30,1.94,%,First Page Sage,https://firstpagesage.com/seo-blog/agentic-commerce-statistics/,49개 브랜드 자료를 미국 통계에 맞춘 추정치
+shopping,에이전트 결제를 맡겨 본 비중,미국 온라인 쇼핑객,us,2026년 11월,2026-11-30,9.6,%,First Page Sage,https://firstpagesage.com/seo-blog/agentic-commerce-statistics/,쇼핑객 5640명 패널
+shopping,Link 에이전트 지갑 지출 지수,뮤즈·그록·인스팅트 등,ww,"7일 평균, 11.19까지",2026-11-19,7982, (9.1=100),Stripe,https://cellcog.ai/blog/stripe-agentic-commerce-80x/,Stripe 수석 이코노미스트 게시글 인용. Stripe 거래 중 일부
+shopping,Link 에이전트 지갑 지출 지수,뮤즈·그록·인스팅트 등,ww,"7일 평균, 11.27까지",2026-11-27,9893, (9.1=100),Stripe,https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/,Stripe 수석 이코노미스트 게시글 인용. Stripe 거래 중 일부
+shopping,Link 에이전트 지출 구성,소매,ww,11.21~11.27,2026-11-27,45,%,Stripe,https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/,Stripe 수석 이코노미스트 게시글 인용. 지출 금액 기준
+shopping,Link 에이전트 지출 구성,항공·여행·숙박,ww,11.21~11.27,2026-11-27,36,%,Stripe,https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/,Stripe 수석 이코노미스트 게시글 인용. 지출 금액 기준
+shopping,Link 에이전트 지출 구성,기타,ww,11.21~11.27,2026-11-27,10,%,Stripe,https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/,Stripe 수석 이코노미스트 게시글 인용. 지출 금액 기준
+shopping,Link 에이전트 지출 구성,생활 업무,ww,11.21~11.27,2026-11-27,6,%,Stripe,https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/,Stripe 수석 이코노미스트 게시글 인용. 지출 금액 기준
+shopping,Link 에이전트 지출 구성,행사·공연,ww,11.21~11.27,2026-11-27,3,%,Stripe,https://ppc.land/black-friday-ai-agent-spending-on-stripes-link-beat-the-old-record-by-36/,Stripe 수석 이코노미스트 게시글 인용. 지출 금액 기준
+shopping,구매 과정에서 AI를 쓰는 비중,소비자,ww,2026.8 발표,2026-08-26,31,%,BCG,https://www.bcg.com/press/26august2026-consumer-trust-ai-grow-15-points-2030,12개 시장 1만3000여 명 설문
+shopping,소매판매 중 온라인 비중,국내 소매판매,kr,2025년 10월,2025-10-31,27.6,%,국가데이터처,https://www.inews24.com/view/2032311,상품 거래액 기준
+shopping,소매판매 중 온라인 비중,국내 소매판매,kr,2026년 10월,2026-10-31,29.7,%,국가데이터처,https://www.inews24.com/view/2032311,상품 거래액 기준
+shopping,온라인쇼핑 거래액,국내 온라인쇼핑,kr,2026년 10월,2026-10-31,24.6745,조원,국가데이터처,https://mods.go.kr/board.es?act=view&bid=241&list_no=448176&mainXml=Y&mid=a10301010000,전년 같은 달보다 6.7% 증가

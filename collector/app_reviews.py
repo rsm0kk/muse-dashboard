@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import re
 
-from .common import ROOT, SourceError, get_json, now_iso, obs, request, today_kst, upsert
+from .common import ROOT, SourceError, apps_in, get_json, now_iso, obs, request, today_kst, upsert
 
 APPLE = "https://itunes.apple.com/lookup"
 PLAY = "https://play.google.com/store/apps/details"
@@ -75,7 +75,7 @@ class Apple:
     def collect(cfg: dict, path=APPLE_PATH) -> dict:
         return run([(f"{c['code']} {a['id']}", lambda a=a, c=c: parse_apple(
             get_json("GET", APPLE, params={"id": a["ios"], "country": c["code"]}), a, c["code"]))
-            for c in cfg["countries"] for a in cfg["apps"]], path)
+            for c in cfg["countries"] for a in apps_in(cfg, c["code"])], path)
 
 
 class Play:

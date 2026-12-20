@@ -7,7 +7,7 @@ import { destroyCharts, lineChart, shortDate } from './charts.js';
 
 const view = document.getElementById('view');
 const TABS = { home: '국내 이용', shopping: '쇼핑·결제', ads: '광고', global: '해외', status: '데이터 상태' };
-const COLORS = { muse: '--muse', pickle: '--pickle', muse_pay: '--series-3', muse_shopping: '--muse', pickle_shopping: '--pickle', muse_ads: '--series-4' };
+const COLORS = { muse: '--muse', pickle: '--pickle', muse_pay: '--series-3', muse_shopping: '--muse', pickle_shopping: '--pickle', muse_ads: '--series-4', all_agents: '--ink-2', chatgpt: '--series-3', grok: '--series-4', instinct: '--series-5' };
 const PLATFORMS = { 'ios+android': 'iOS+Android', ios: 'iOS', android: 'Android', naver: '네이버 검색' };
 const STATUS = { observed: '관측', off_chart: '차트 밖', not_listed: '스토어 미등록' };
 const state = { tab: 'home', range: '30', app: 'all', country: 'us', dau: null };
@@ -18,7 +18,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(
 const num = (v, digits = 0) => v.toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const eok = (v) => v / 1e8;
 const link = (url, text) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text));
-const appName = (id) => data.config.apps.find((a) => a.id === id)?.name ?? id;
+const appName = (id) => ['apps', 'agent_apps', 'order_agents', 'verticals'].flatMap((k) => data.config[k]).find((a) => a.id === id)?.name ?? id;
 const countryName = (code) => (code === 'ww' ? '전 세계' : data.config.countries.find((c) => c.code === code)?.name ?? code);
 const sourceOf = (id) => data.sources.find((s) => s.id === id);
 const today = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
@@ -96,7 +96,7 @@ function card(title, body, foot = '') {
 }
 
 const value = (text, unit, small = false) => `<p class="value${small ? ' small' : ''}">${text}<span>${unit}</span></p>`;
-const dot = (id) => `<i class="dot" style="background:var(${COLORS[id] ?? '--accent'})"></i>`;
+const dot = (id) => `<i class="dot" style="background:var(${COLORS[id] ?? '--ink-3'})"></i>`;
 const empty = (title, text) => `<div class="empty"><strong>${title}</strong><p>${text}</p></div>`;
 const legend = (items) => `<p class="legend">${items.map((i) => `<span>${dot(i.id)}${esc(i.name)}</span>`).join('')}</p>`;
 
@@ -106,8 +106,8 @@ function panel(title, note, body) {
 
 const canvas = (id, label, small = false) => `<div class="chart${small ? ' small' : ''}"><canvas id="${id}" role="img" aria-label="${esc(label)}"></canvas></div>`;
 
-function eventList(days) {
-  const shown = data.config.events.map((e, n) => ({ ...e, n: n + 1 })).filter((e) => days.includes(e.date));
+function eventList(days, events = data.config.events) {
+  const shown = events.map((e, n) => ({ ...e, n: n + 1 })).filter((e) => days.includes(e.date));
   if (!shown.length) return '';
   return `<ol class="events">${shown.map((e) => `<li><b>${e.n}</b>${shortDate(e.date)} ${link(e.url, e.title)}</li>`).join('')}</ol>`;
 }
@@ -149,7 +149,8 @@ function tableHtml(id) {
   return `<table><thead><tr>${head}</tr></thead><tbody>${body || `<tr><td colspan="${columns.length}">선택한 기간에 관측값이 없습니다.</td></tr>`}</tbody></table>`;
 }
 
-const METRICS = { dau: 'DAU', wau: 'WAU', mau: 'MAU', app_store_rank: 'App Store 무료 순위', search_index: '상대 검색 지수', search_intent: '쇼핑·결제·광고 검색 지수', review_count: '누적 평가 수', review_average: '평균 평점', installs_floor: '설치 구간 하한', ratio: '뮤즈÷피클 DAU' };
+const METRICS = { dau: 'DAU', wau: 'WAU', mau: 'MAU', app_store_rank: 'App Store 무료 순위', search_index: '상대 검색 지수', search_intent: '쇼핑·결제·광고 검색 지수', review_count: '누적 평가 수', review_average: '평균 평점', installs_floor: '설치 구간 하한', ratio: '뮤즈÷피클 DAU',
+  agent_orders_index: '에이전트 주문 배수(7일 평균)', agent_order_share: '에이전트 주문 점유율(주별)', agent_order_value: '평균 주문 금액(주별)', agent_order_value_90d: '업종별 평균 주문 금액(90일)', agent_asia_share: '주문 중 아시아 비중(90일)' };
 const metricName = (m) => METRICS[m] ?? m;
 const entityName = (id) => [...data.config.search_groups, ...data.config.intent_groups].find((g) => g.id === id)?.name ?? appName(id);
 
@@ -221,6 +222,7 @@ function home() {
       ${panel('뮤즈÷피클 DAU 비율', '두 앱의 관측일이 같은 날만 계산합니다.', canvas('c-ratio', '뮤즈 나누기 피클 비율'))}
       ${panel('한국 App Store 무료 순위', '1위가 위쪽입니다. 첫 수집일부터 쌓입니다.', legend(apps()) + canvas('c-rank', '한국 App Store 순위 추이'))}
     </div>
+    ${agentApps()}
     ${usersPanel(mix)}
     <div class="two">
       ${panel('한국 App Store 평가 수', '누적 값입니다. 하루에 늘어난 만큼이 새 이용자의 반응입니다.', legend(apps()) + canvas('c-review-ios', '한국 App Store 누적 평가 수'))}
@@ -276,10 +278,10 @@ function drawReviews(id, country, source, days) {
   });
 }
 
-/** 항목 이름, 막대, 숫자를 한 줄에 적는 비중 그래프. 값이 그대로 보이므로 별도 풀이가 필요 없다. */
-function bars(rows, color, caption) {
+/** 항목 이름, 막대, 숫자를 한 줄에 적는 그래프. 비중은 100%를, 금액은 max 를 막대 끝으로 잡는다. */
+function bars(rows, color, caption, { max = 100, text = (v) => `${num(v, 1)}%` } = {}) {
   return `<table class="bars"><caption>${caption}</caption><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.name)}</th>
-    <td><i style="width:${Math.max(0, Math.min(100, r.value))}%;background:var(${r.color ?? color})"></i></td><td class="n">${num(r.value, 1)}%</td></tr>`).join('')}</tbody></table>`;
+    <td><i style="width:${Math.max(0, Math.min(100, (r.value / max) * 100))}%;background:var(${r.color ?? color})"></i></td><td class="n">${text(r.value)}</td></tr>`).join('')}</tbody></table>`;
 }
 
 const regionName = (c) => ({ kr: '한국', us: '미국', ww: '전 세계', 해외: '해외' }[c] ?? c);
@@ -301,6 +303,23 @@ function usersPanel(mix) {
   const age = mix && state.app !== 'muse' ? panel('피클 이용자 연령대', `${esc(mix.period)} 월간 이용자 ${num(Number(source('월간 이용자(MAU)').value))}명 기준, ${esc(mix.publisher)}.`,
     `${bars(mix.rows, '--pickle', '월간 이용자 중 비중')}<p class="foot">보도된 20대 이용자 수, 20·30대 비중, 20~40대 비중에서 계산했습니다. ${link(source('20·30대 비중').source_url, '20·30대 비중 기사')} · ${link(source('20~40대 비중').source_url, '20~40대 비중 기사')}</p>`) : '';
   return age + reportedTable('users', '국내 이용자 수치', rows, '기사에 실린 조사 결과입니다. 조사기관마다 표본이 달라 같은 날의 값도 두 배 가까이 차이 납니다. 같은 기관끼리만 비교하세요.');
+}
+
+/** 뮤즈·피클과 경쟁하는 앱의 한국 순위. */
+function agentApps() {
+  const makers = { muse: '메타', pickle: '피클' };
+  const rows = [...data.config.apps.map((a) => ({ ...a, maker: makers[a.id], kind: '에이전트 앱' })), ...data.config.agent_apps]
+    .map((a) => ({ ...a, s: rankSeries(a.id, 'kr'), reviews: latest(reviewSeries(a.id, 'kr')) }));
+  const change = (r) => {
+    const c = changes(r.s);
+    return c?.recent ? `${shortDate(c.recent.base.date)} 대비 ${rankDeltaText(c.now, c.recent.base)}` : '이전 관측 없음';
+  };
+  return table('agent-apps', '한국 AI 앱 순위 비교', [
+    ['앱', (r) => r.name, (r) => `<b>${esc(r.name)}</b>`], ['운영사', (r) => r.maker], ['구분', (r) => r.kind],
+    ['무료 순위', (r) => latest(r.s)?.value ?? '', (r) => `<b>${rankText(latest(r.s))}</b>`],
+    ['변화', (r) => change(r).replace(/<[^>]+>/g, ''), change],
+    ['누적 평가 수', (r) => r.reviews?.value ?? '', (r) => (r.reviews ? num(r.reviews.value) : ''), 'n'], ['관측일', (r) => latest(r.s)?.date ?? ''],
+  ], rows, { sort: { column: 3, direction: 1 }, note: 'App Store 기준이며 매일 자동 수집합니다. 제미나이와 챗GPT는 에이전트 기능을 쓰는 이용자만 따로 구분할 수 없습니다.' });
 }
 
 function drawRank(id, country, days) {
@@ -371,23 +390,111 @@ function intentChart(ids, title, note) {
   })];
 }
 
+const orderSeries = (metric, entity) => series(data.observations, { source: 'forter', metric, entity });
+const section = (title, text) => `<header class="section"><h2>${title}</h2><p>${text}</p></header>`;
+const dollars = (v) => `${num(v)}달러`;
+
+/** 올해와 전년 발표값을 나란히 놓는 표. */
+function visitTable() {
+  const metric = 'AI 유입 방문의 우위';
+  const now = latestSet(data.tables.reported, metric);
+  const before = (r) => data.tables.reported.filter((x) => x.metric === metric && x.subject === r.subject && x.period_date < r.period_date)
+    .sort((a, b) => b.period_date.localeCompare(a.period_date))[0];
+  const old = now.map(before).find(Boolean);
+  return table('ai-visits', 'AI를 거쳐 들어온 방문자의 구매 행동', [
+    ['비교 항목', (r) => r.subject, (r) => `<b>${esc(r.subject)}</b>`],
+    [now[0]?.period ?? '올해', (r) => Number(r.value), (r) => `<b>${figureText(r)}</b>`, 'n'],
+    [old?.period ?? '전년', (r) => (before(r) ? Number(before(r).value) : ''), (r) => (before(r) ? figureText(before(r)) : '발표 없음'), 'n'],
+    ['출처', (r) => r.source_url, (r) => link(r.source_url, r.publisher)],
+  ], now, { note: '미국 소매 사이트에서 AI 링크로 들어온 방문을 그 밖의 방문과 비교한 값입니다.' });
+}
+
+/** 판매사가 자기 매장에 둔 에이전트의 효과. */
+function sellerTable() {
+  const rows = ['브랜드 에이전트 이용 고객의 건당 지출', '브랜드 에이전트 도입사의 매출 성장 속도', 'AI 이용 고객의 결제 금액'].map((m) => figure(m)).filter(Boolean);
+  return table('seller', '브랜드 에이전트와 매출', [
+    ['비교 항목', (r) => r.metric, (r) => `<b>${esc(r.metric)}</b>`], ['값', (r) => Number(r.value), (r) => `<b>${figureText(r)}</b>`, 'n'],
+    ['비교 기준', (r) => r.note, null, 'long'], ['지역·기간', (r) => `${regionName(r.country)} · ${r.period}`],
+    ['출처', (r) => r.source_url, (r) => link(r.source_url, r.publisher)],
+  ], rows);
+}
+
 function shopping() {
   const open = data.config.payment_open;
   const [chart, draw] = intentChart(['muse_shopping', 'muse_pay', 'pickle_shopping'], '쇼핑·결제 검색 관심도', '국내 네이버 검색. 쇼핑·결제·광고 검색어 묶음 중 가장 높은 날을 100으로 둔 값이라 앱 이름 검색 지수와는 비교할 수 없습니다.');
-  const orders = latestSet(data.tables.reported, 'AI 에이전트 주문 점유율');
   const { recommended, paid } = inputPanels();
+  const named = (metric, ids) => ids.map((id) => ({ id, name: appName(id), points: orderSeries(metric, id) }));
+  const orders = named('agent_orders_index', ['all_agents', 'muse']);
+  const shares = named('agent_order_share', ['muse', 'chatgpt', 'grok', 'instinct']);
+  const amounts = named('agent_order_value', ['all_agents', 'muse']);
+  const has = [orders, shares, amounts].every((list) => list[0].points.length);
+  const waiting = empty(sourceState(sourceOf('forter'), today()), '다음 수집부터 채워집니다.');
+  const forter = has ? link(latest(orders[0].points).url, 'Forter') : '';
+  const days = has ? rangeDays(data.today, state.range, orders[0].points[0].date) : [];
+  const money = (rows) => ({ max: Math.max(1, ...rows.map((r) => r.value)), text: dollars });
+
+  const total = latest(orders[0].points);
+  const week = has ? changes(orders[0].points).week.change : null;
+  const share = latest(shares[0].points);
+  const asia = latest(orderSeries('agent_asia_share', 'all_agents'));
+  const [amount, lastAmount] = [latest(amounts[0].points), amounts[0].points[amounts[0].points.length - 2]];
+  const verticals = data.config.verticals.map((v) => ({ name: v.name, value: latest(orderSeries('agent_order_value_90d', v.id))?.value }))
+    .filter((v) => v.value !== undefined);
+  const compare = latestSet(data.tables.reported, '건당 주문 금액 비교').map((r) => ({ name: r.subject, value: Number(r.value), period: r.period, url: r.source_url, color: r.subject === '직접 구매' ? '--ink-3' : '--muse' }));
+  const spend = latestSet(data.tables.reported, 'Link 에이전트 지출 구성').map((r) => ({ name: r.subject, value: Number(r.value), period: r.period, url: r.source_url }));
+  const online = data.tables.reported.filter((r) => r.metric === '소매판매 중 온라인 비중').sort((a, b) => a.period_date.localeCompare(b.period_date));
+  const [onlineFirst, onlineNow] = [online[0], latest(online)];
+  const higher = (title, r, text) => card(title, r ? `${value(`+${num(Number(r.value))}`, '%')}<ul><li>${text}</li><li>${regionName(r.country)} · ${esc(r.period)}</li></ul>` : empty('관측 없음', ''), r ? link(r.source_url, r.publisher) : '');
+
   const html = `<p class="notice"><b>국내 결제 건수와 거래액은 아직 공개된 적이 없습니다.</b> ${esc(open.date ? `카카오페이 결제 개방일 ${open.date}` : open.note)} ${link(open.url, '공식 발표')}</p>
     <div class="cards">
-      ${figureCard('AI 에이전트 주문 중 뮤즈', figure('AI 에이전트 주문 점유율', '뮤즈'))}
+      ${card('에이전트 주문량', has ? `${value(num(total.value, 1), '배')}<ul><li>${esc(total.note)}</li><li>7일 전 대비 ${week ? delta(week.diff, () => `${num(Math.abs(week.pct), 1)}%`) : '관측 없음'}</li></ul>` : waiting, has ? `${total.date} · ${forter} · 매일 자동` : '')}
+      ${card('에이전트 주문 중 뮤즈', has ? `${value(num(share.value, 1), '%')}<ul><li>${shortDate(share.date)} 시작 주${share.note ? ` (${esc(share.note)})` : ''}</li><li>전 세계 고객사 기준</li>${asia ? `<li>전체 에이전트 주문 중 아시아 ${num(asia.value, 1)}%</li>` : ''}</ul>` : waiting, has ? `${forter} · 매일 자동` : '')}
       ${figureCard('뮤즈 이용자 중 쇼핑 이용', figure('주간 이용자 중 쇼핑 이용 비중'), '주간 이용자 기준')}
-      ${figureCard('뮤즈 평균 주문 금액', figure('평균 주문 금액'), '여행 예약 포함')}
+      ${card('P · 평균 주문 금액', has ? `${value(num(amount.value), '달러')}<ul><li>${shortDate(amount.date)} 시작 주, 전체 에이전트</li>${lastAmount ? `<li>직전 주 대비 ${delta(amount.value - lastAmount.value, dollars)}</li>` : ''}</ul>` : waiting, has ? `${forter} · 매주 자동` : '')}
+      ${higher('Q · AI 유입 방문의 구매 전환율', figure('AI 유입 방문의 우위', '구매 전환율'), '그 밖의 방문과 비교')}
+      ${higher('판매자 · 고객 건당 지출', figure('브랜드 에이전트 이용 고객의 건당 지출'), '브랜드 에이전트를 쓴 고객을 쓰지 않은 고객과 비교')}
     </div>
     <div class="filters">${rangeChips()}</div>
+
+    ${section('에이전트 주문이 늘고 있는가', 'Forter 고객사에서 에이전트가 결제까지 끝낸 주문입니다. 건수와 총액은 공개되지 않고, 한국만 따로 볼 수 없습니다.')}
+    <div class="two">
+      ${panel('에이전트 주문량', has ? `7일 평균. ${esc(total.note)}.` : '', has ? legend(orders) + canvas('c-orders-index', '에이전트 주문량 추이') + eventList(days, data.config.shopping_events) : waiting)}
+      ${panel('에이전트별 주문 점유율', '주별 주문 건수 기준, 전체 기간. 마지막 주는 집계 중일 수 있습니다.', has ? legend(shares) + canvas('c-order-share', '에이전트별 주문 점유율 추이') : waiting)}
+    </div>
+    ${spend.length ? panel('에이전트가 돈을 쓴 곳', `Stripe Link 지갑, ${esc(spend[0].period)}. 블랙프라이데이가 낀 주라 소매 비중이 평소보다 높을 수 있습니다.`, `${bars(spend, '--ink-3', '지출 금액 중 비중')}<p class="foot">${link(spend[0].url, 'Stripe 자료를 인용한 기사')}</p>`) : ''}
+
+    ${section('P · 주문 금액이 커지는가', '에이전트 주문은 직접 구매보다 금액이 크지만 여행처럼 비싼 업종이 섞여 있습니다. 같은 상품을 더 비싸게 샀다는 뜻은 아닙니다.')}
+    <div class="two">
+      ${panel('주별 평균 주문 금액', '전체 기간. 완결된 주만 표시합니다.', has ? legend(amounts) + canvas('c-order-value', '주별 평균 주문 금액 추이') : waiting)}
+      <div class="stack">
+        ${compare.length ? panel('에이전트 주문과 직접 구매의 건당 금액', `${esc(compare[0].period)}. Forter 고객사 기준.`, `${bars(compare, '--muse', '평균 주문 금액', money(compare))}<p class="foot">${link(compare[0].url, 'Forter')}</p>`) : ''}
+        ${panel('에이전트 주문의 업종별 금액', '최근 90일. Forter 고객사 기준.', verticals.length ? bars(verticals, '--ink-3', '평균 주문 금액', money(verticals)) : waiting)}
+      </div>
+    </div>
+
+    ${section('Q · 살 확률이 높아지는가', 'AI를 거쳐 온 방문자가 더 많이 삽니다. 다만 살 마음이 있는 사람이 AI를 먼저 썼을 가능성도 있습니다.')}
+    ${visitTable()}
+
+    ${section('판매자 · 에이전트를 도입하면 더 파는가', '도입한 판매사의 실적이 더 좋지만, 원래 잘 팔던 곳이 먼저 도입했을 수도 있습니다. 에이전트를 파는 회사가 직접 낸 수치입니다.')}
+    ${sellerTable()}
+
+    ${section('국내는 어떤가', onlineNow ? `소매판매 중 온라인 비중은 ${esc(onlineNow.period)} ${num(Number(onlineNow.value), 1)}%입니다(${esc(onlineFirst.period)} ${num(Number(onlineFirst.value), 1)}%). 에이전트의 영향인지는 구분할 수 없습니다. ${link(onlineNow.source_url, `${onlineNow.publisher} 발표 보도`)}` : '')}
     ${chart}
-    ${panel('AI 에이전트가 낸 주문의 점유율', `${regionName(orders[0]?.country)}, ${esc(orders[0]?.period)}. 한 조사기관의 거래 자료이며 전체 시장을 조사한 값이 아닙니다.`, `${bars(orders.map((r) => ({ name: r.subject, value: Number(r.value), color: r.subject === '뮤즈' ? '--muse' : '--ink-3' })), '--muse', '주문 건수 기준')}<p class="foot">${link(orders[0]?.source_url, orders[0]?.publisher)}</p>`)}
-    ${reportedTable('shopping', '쇼핑·결제 수치', reported('shopping'), '기사와 공식 발표에 실린 값입니다. 모두 해외 수치입니다.')}
-    ${paid}${recommended}${inputChartPanels('payments')}`;
-  return [html, () => { draw(); drawInputCharts('payments'); }];
+    <div class="two">${paid}${recommended}</div>${inputChartPanels('payments')}
+    ${reportedTable('shopping', '쇼핑·결제 발표 수치 전체', reported('shopping'), '공식 발표와 기사에 실린 값입니다. 조사마다 대상과 기준이 달라 서로 다른 조사끼리 비교할 수 없습니다.')}
+    ${has ? observationTable('orders', data.observations.filter((o) => o.source === 'forter'), ['2026-09-01', data.today]) : ''}`;
+  return [html, () => {
+    draw();
+    drawInputCharts('payments');
+    if (!has) return;
+    const items = (list) => list.map((s) => ({ name: s.name, color: COLORS[s.id], points: s.points }));
+    const weeks = (list) => list[0].points.map((p) => p.date);
+    const common = { source: 'Forter', y: { beginAtZero: true } };
+    lineChart('c-orders-index', { ...common, days, unit: '배', format: (v, axis) => (axis ? num(v) : `${num(v, 2)}배`), events: data.config.shopping_events, items: items(orders) });
+    lineChart('c-order-share', { ...common, days: weeks(shares), weekly: true, unit: '%', format: (v, axis) => `${num(v, axis ? 0 : 1)}%`, items: items(shares) });
+    lineChart('c-order-value', { ...common, days: weeks(amounts), weekly: true, unit: '달러', format: (v, axis) => (axis ? num(v) : dollars(v)), items: items(amounts) });
+  }];
 }
 
 function ads() {

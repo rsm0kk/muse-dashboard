@@ -2,10 +2,12 @@
 import copy
 import json
 
+from datetime import date, timedelta
+
 import pytest
 
 from collector import __main__ as cli
-from collector import app_reviews, apple, build, common, manual, naver, similarweb
+from collector import app_reviews, apple, build, common, forter, manual, naver, similarweb
 from collector.common import SourceError, key, obs, read_csv, upsert
 
 CFG = common.settings()
@@ -195,6 +197,78 @@ def test_google_play_page_is_worldwide_and_layout_change_is_an_error():
         ("review_count", "345", "ww"), ("installs_floor", "10000000", "ww")]
     with pytest.raises(SourceError):
         app_reviews.parse_play("<html></html>", CFG["apps"][0])
+
+
+# ---------- Forter ----------
+
+def shift(day, n):
+    return (date.fromisoformat(day) + timedelta(days=n)).isoformat()
+
+
+def forter_report(start="2026-09-21", full=(True, False)):
+    weeks = list(zip((start, shift(start, 7)), full))
+    agents = (("MUSE", .5), ("OPENAI", .3), ("CHATGPT_AGENT", .2))
+    return {
+        "window": {"start": start, "endExclusive": shift(start, 8)},
+        "kpis": {"trends": [{"values": []}, {"values": [60.1] * sum(full)}, {"values": [200.5] * sum(full)}]},
+        "widgets": {
+            "growth": {"chartData": {"series": [{"day": shift(start, n), "segment": s, "multipleOfFirstWeek": v}
+                                                for n in range(8) for s, v in (("ALL_AGENTS", 1), *agents)]}},
+            "agentMix": {"chartData": {"weekly": [{"week": w, "segment": s, "pctOfAgenticOrders": v * 100, "isFullWeek": f}
+                                                  for w, f in weeks for s, v in agents]}},
+            "checkoutType": {"chartData": {"weekly": [
+                {"week": w, "checkoutType": "screen_scraping", "pctOfOrders": 60.14, "isFullWeek": f} for w, f in weeks]}},
+            "orderValue": {"chartData": {"byVertical": [{"vertical": "travel", "avgOrderValueUsd": 500}]}},
+            "whereAgentsShop": {"chartData": {"byRegion": [{"continent": "as", "segment": "ALL_AGENTS", "pctOfSegmentOrders": 5.5}]}},
+        },
+    }
+
+
+def test_forter_merges_chatgpt_and_starts_after_the_base_week():
+    rows = forter.parse(forter_report(), forter_report())
+    index = [r for r in rows if r["metric"] == "agent_orders_index" and r["entity"] == "chatgpt"]
+    assert [(r["period_date"], r["value"]) for r in index] == [("2026-09-27", "0.5"), ("2026-09-28", "0.5")]
+    share = {(r["period_date"], r["entity"]): (r["value"], r["note"]) for r in rows if r["metric"] == "agent_order_share"}
+    assert share["2026-09-21", "chatgpt"] == ("50.0", "") and share["2026-09-28", "muse"] == ("50.0", "집계 중")
+    amounts = [(r["period_date"], r["value"]) for r in rows if r["metric"] == "agent_order_value" and r["entity"] == "muse"]
+    assert amounts == [("2026-09-21", "200.5")]
+
+
+def test_forter_truncated_first_week_is_not_stored():
+    report = forter_report(full=(False, True))
+    rows = forter.parse(report, report)
+    assert {r["period_date"] for r in rows if r["metric"] in ("agent_order_share", "agent_order_value")} == {"2026-09-28"}
+
+
+@pytest.mark.parametrize("problem", ["segment", "sum", "weeks", "shape"])
+def test_forter_rejects_unexpected_responses(problem):
+    bad = forter_report()
+    if problem == "segment":
+        bad["widgets"]["growth"]["chartData"]["series"][0]["segment"] = "NEW_AGENT"
+    elif problem == "sum":
+        bad["widgets"]["agentMix"]["chartData"]["weekly"][0]["pctOfAgenticOrders"] = 10
+    elif problem == "weeks":
+        bad["kpis"]["trends"][1]["values"] = [70]
+    else:
+        del bad["widgets"]
+    with pytest.raises(SourceError):
+        forter.parse(bad, forter_report())
+
+
+def test_forter_index_is_replaced_but_weekly_history_stays(tmp_path, monkeypatch):
+    path = tmp_path / "forter.csv"
+    reports = iter([forter_report()] * 2 + [forter_report(start="2026-10-05")] * 2)
+    monkeypatch.setattr(forter, "get_json", lambda *a, **k: next(reports))
+    forter.collect(CFG, path)
+    forter.collect(CFG, path)
+    rows = common.read_csv(path)
+    assert min(r["period_date"] for r in rows if r["metric"] == "agent_orders_index") == "2026-10-11"
+    assert min(r["period_date"] for r in rows if r["metric"] == "agent_order_share") == "2026-09-21"
+
+
+def test_other_ai_apps_are_tracked_only_in_korea():
+    assert len(common.apps_in(CFG, "kr")) == len(CFG["apps"]) + len(CFG["agent_apps"])
+    assert common.apps_in(CFG, "us") == CFG["apps"]
 
 
 # ---------- 입력 CSV ----------
