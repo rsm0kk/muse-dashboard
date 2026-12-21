@@ -1,5 +1,9 @@
 metric,entity,country,platform,granularity,period_date,value,unit,source,source_url,observed_at,fetched_at,status,sample_size,note
 installs_floor,muse,ww,android,day,2026-12-20,10000000,회 이상,google_play,https://play.google.com/store/apps/details?id=com.facebook.aura&hl=ko&gl=kr,2026-12-20T18:17:39+09:00,2026-12-20T18:17:39+09:00,observed,,Google Play가 공개하는 설치 구간의 하한
+installs_floor,muse,ww,android,day,2026-12-21,10000000,회 이상,google_play,https://play.google.com/store/apps/details?id=com.facebook.aura&hl=ko&gl=kr,2026-12-21T10:22:49+09:00,2026-12-21T10:22:49+09:00,observed,,Google Play가 공개하는 설치 구간의 하한
 installs_floor,pickle,ww,android,day,2026-12-20,1000000,회 이상,google_play,https://play.google.com/store/apps/details?id=com.pickle.client&hl=ko&gl=kr,2026-12-20T18:17:39+09:00,2026-12-20T18:17:39+09:00,observed,,Google Play가 공개하는 설치 구간의 하한
+installs_floor,pickle,ww,android,day,2026-12-21,1000000,회 이상,google_play,https://play.google.com/store/apps/details?id=com.pickle.client&hl=ko&gl=kr,2026-12-21T10:22:49+09:00,2026-12-21T10:22:49+09:00,observed,,Google Play가 공개하는 설치 구간의 하한
 review_count,muse,ww,android,day,2026-12-20,671732,개,google_play,https://play.google.com/store/apps/details?id=com.facebook.aura&hl=ko&gl=kr,2026-12-20T18:17:39+09:00,2026-12-20T18:17:39+09:00,observed,,
+review_count,muse,ww,android,day,2026-12-21,694606,개,google_play,https://play.google.com/store/apps/details?id=com.facebook.aura&hl=ko&gl=kr,2026-12-21T10:22:49+09:00,2026-12-21T10:22:49+09:00,observed,,
 review_count,pickle,ww,android,day,2026-12-20,193089,개,google_play,https://play.google.com/store/apps/details?id=com.pickle.client&hl=ko&gl=kr,2026-12-20T18:17:39+09:00,2026-12-20T18:17:39+09:00,observed,,
+review_count,pickle,ww,android,day,2026-12-21,197960,개,google_play,https://play.google.com/store/apps/details?id=com.pickle.client&hl=ko&gl=kr,2026-12-21T10:22:49+09:00,2026-12-21T10:22:49+09:00,observed,,
