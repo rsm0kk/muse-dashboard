@@ -57,6 +57,12 @@ export function growth(s) {
   });
 }
 
+/** 그래프에 쓸 증감률. 비교 기준이 출시 전인 값은 시작점이 너무 작아 뺀다. every 를 주면 간격이 그 날수인 값만 쓴다. */
+export function growthPoints(s, { launch, every = null }) {
+  return growth(s).filter((p) => p.base && p.base.date >= launch && (every === null || p.days === every))
+    .map((p) => ({ ...p, value: every === null ? p.perDay : p.pct, level: p.value, note: [p.note, p.base.note].filter(Boolean).join(' ') }));
+}
+
 /** 두 앱의 값이 모두 있는 첫날부터 마지막 날까지, 같은 기간의 성장률. */
 export function sharedGrowth(a, b) {
   const dates = a.filter((p) => p.value > 0 && at(b, p.date)?.value > 0).map((p) => p.date);

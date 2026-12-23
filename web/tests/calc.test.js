@@ -119,3 +119,13 @@ test('성장률은 앞 관측과의 간격을 세고, 같은 기간끼리 비교
   assert.deepEqual([s.from, s.to, s.a.pct, s.b.pct], ['2026-12-03', '2026-12-04', 100, 50]);
   assert.equal(sharedGrowth(a, b.slice(0, 1)), null);
 });
+
+test('성장률 그래프는 출시 전 기준값과 간격이 다른 값을 뺀다', async () => {
+  const { growthPoints } = await import('../src/calc.js');
+  const s = [['2026-12-06', 10], ['2026-12-13', 100], ['2026-12-20', 150], ['2027-01-03', 600]].map(([date, value]) => ({ date, value }));
+  const weekly = growthPoints(s, { launch: '2026-12-10', every: 7 });
+  assert.deepEqual(weekly.map((p) => [p.date, p.value, p.level]), [['2026-12-20', 50, 150]]);
+  const daily = growthPoints(s, { launch: '2026-12-10' });
+  assert.deepEqual(daily.map((p) => p.date), ['2026-12-20', '2027-01-03']);
+  assert.ok(Math.abs(daily[1].value - (4 ** (1 / 14) - 1) * 100) < 1e-9);
+});

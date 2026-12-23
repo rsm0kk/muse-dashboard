@@ -1,9 +1,9 @@
 import {
-  CategoryScale, Chart, LinearScale, LineController, LineElement, PointElement, Tooltip,
+  BarController, BarElement, CategoryScale, Chart, LinearScale, LineController, LineElement, PointElement, Tooltip,
 } from 'chart.js';
 import { onCalendar } from './calc.js';
 
-Chart.register(CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip);
+Chart.register(BarController, BarElement, CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip);
 
 const charts = new Map();
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -104,8 +104,8 @@ function options({ unit, labels, tick, tooltipLabel, tooltipFooter, y = {}, titl
   };
 }
 
-/** items: [{name, color, points}]. 결측일은 null 이라 선이 이어지지 않는다. */
-export function lineChart(id, { days, items, unit, format, source, events = [], y, weekly = '', bridge = false }) {
+/** items: [{name, color, points}]. 결측일은 null 이라 선이 이어지지 않는다. bars 는 막대로 그리고, detail 은 툴팁 값 아랫줄에 적을 설명이다. */
+export function lineChart(id, { days, items, unit, format, source, events = [], y, weekly = '', bridge = false, bars = false, detail }) {
   const canvas = document.getElementById(id);
   if (!canvas) return;
   const placed = items.map((s) => ({ ...s, cells: onCalendar(s.points, days) }));
@@ -115,7 +115,9 @@ export function lineChart(id, { days, items, unit, format, source, events = [], 
     title: (i) => `${days[i]}${weekly}`,
     tooltipLabel: (c) => {
       const p = placed[c.datasetIndex].cells[c.dataIndex];
-      return p ? ` ${placed[c.datasetIndex].name}  ${approx(p.note)}${format(p.value)}` : '';
+      if (!p) return '';
+      const line = ` ${placed[c.datasetIndex].name}  ${approx(p.note)}${format(p.value)}`;
+      return detail ? [line, ` ${detail(p)}`] : line;
     },
     tooltipFooter: () => `출처 ${source}`,
   });
@@ -124,7 +126,7 @@ export function lineChart(id, { days, items, unit, format, source, events = [], 
   };
   charts.get(id)?.destroy();
   charts.set(id, new Chart(canvas, {
-    type: 'line',
+    type: bars ? 'bar' : 'line',
     data: {
       labels: days.map(shortDate),
       datasets: placed.map((s) => ({
@@ -133,6 +135,7 @@ export function lineChart(id, { days, items, unit, format, source, events = [], 
         segment: bridge ? { borderDash: (c) => (c.p0.skip || c.p1.skip ? [5, 5] : undefined) } : undefined,
         borderColor: css(s.color), backgroundColor: css(s.color), borderWidth: 2, tension: 0, clip: false,
         pointRadius: dense ? 3 : 4, pointHoverRadius: 6, pointBorderColor: css('--panel'), pointBorderWidth: 1.5,
+        ...(bars ? { borderWidth: 0, borderRadius: 4, maxBarThickness: 34 } : {}),
       })),
     },
     options: config,
