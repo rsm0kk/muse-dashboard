@@ -80,3 +80,8 @@ shopping,구매 과정에서 AI를 쓰는 비중,소비자,ww,2026.8 발표,2026
 shopping,소매판매 중 온라인 비중,국내 소매판매,kr,2025년 10월,2025-10-31,27.6,%,국가데이터처,https://www.inews24.com/view/2032311,상품 거래액 기준
 shopping,소매판매 중 온라인 비중,국내 소매판매,kr,2026년 10월,2026-10-31,29.7,%,국가데이터처,https://www.inews24.com/view/2032311,상품 거래액 기준
 shopping,온라인쇼핑 거래액,국내 온라인쇼핑,kr,2026년 10월,2026-10-31,24.6745,조원,국가데이터처,https://mods.go.kr/board.es?act=view&bid=241&list_no=448176&mainXml=Y&mid=a10301010000,전년 같은 달보다 6.7% 증가
+users,주간 이용자(WAU),피클,kr,12.7~12.13,2026-12-13,1650767,명,와이즈앱·리테일,https://byline.network/2026/12/21_pickle/,
+users,주간 이용자(WAU),피클,kr,12.14~12.20,2026-12-20,2681964,명,와이즈앱·리테일,https://byline.network/2026/12/21_pickle/,
+users,주간 이용자(WAU),뮤즈,kr,11.30~12.6,2026-12-06,26592,명,와이즈앱·리테일,https://byline.network/2026/12/21_pickle/,국내 출시 전 주간
+users,주간 이용자(WAU),뮤즈,kr,12.7~12.13,2026-12-13,860010,명,와이즈앱·리테일,https://byline.network/2026/12/21_pickle/,국내 출시가 든 주간
+users,주간 이용자(WAU),뮤즈,kr,12.14~12.20,2026-12-20,1413142,명,와이즈앱·리테일,https://byline.network/2026/12/21_pickle/,
