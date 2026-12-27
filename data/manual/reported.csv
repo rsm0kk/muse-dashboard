@@ -99,3 +99,15 @@ users,설치 3주차 재방문율,피클,kr,11월 셋째 주 설치자,2026-12-2
 users,하루 이용자(DAU),피클,kr,12.9,2026-12-09,507724,명,모바일인덱스,https://www.newsis.com/view/NISX20261224_0003922771,뮤즈 국내 출시 전날. 뉴시스가 의뢰한 분석
 users,하루 이용자 중 40·50대 비중,피클,kr,12.9,2026-12-09,36.7,%,모바일인덱스,https://www.newsis.com/view/NISX20261224_0003922771,뮤즈 국내 출시 전날. 뉴시스가 의뢰한 분석
 users,하루 이용자 중 40·50대 비중,피클,kr,12.20,2026-12-20,41.3,%,모바일인덱스,https://www.newsis.com/view/NISX20261224_0003922771,뉴시스가 의뢰한 분석
+users,주간 이용자(WAU),피클,kr,12.7~12.13,2026-12-13,1063372,명,모바일인덱스,https://www.newsis.com/view/NISX20261222_0003919408,와이즈앱·리테일은 같은 주를 165만767명으로 추정
+users,하루 이용자(DAU),뮤즈,kr,12.18,2026-12-18,376000,명,모바일인덱스,https://www.newsis.com/view/NISX20261222_0003919408,천 단위로 보도된 값
+users,하루 신규 설치,뮤즈,kr,12.10,2026-12-10,197929,건,모바일인덱스,https://www.newsis.com/view/NISX20261222_0003919408,국내 출시일
+users,하루 신규 설치,뮤즈,kr,12.18,2026-12-18,52231,건,모바일인덱스,https://www.newsis.com/view/NISX20261222_0003919408,
+users,하루 신규 설치,피클,kr,12.10,2026-12-10,67065,건,모바일인덱스,https://www.newsis.com/view/NISX20261222_0003919408,뮤즈 국내 출시일
+users,하루 신규 설치,피클,kr,12.16,2026-12-16,105829,건,모바일인덱스,https://www.newsis.com/view/NISX20261222_0003919408,
+users,하루 신규 설치,피클,kr,12.18,2026-12-18,93000,건,모바일인덱스,https://www.newsis.com/view/NISX20261222_0003919408,천 단위로 보도된 값
+users,월평균 하루 이용자,뮤즈,ww,2026년 10월,2026-10-31,2740000,명,씨티,https://exame.com/inteligencia-artificial/muse-meta-usuarios-diarios-citi/,센서타워 자료를 쓴 씨티 추정치 재인용. 만 단위 반올림
+users,월평균 하루 이용자,뮤즈,ww,2026년 11월,2026-11-30,5340000,명,씨티,https://exame.com/inteligencia-artificial/muse-meta-usuarios-diarios-citi/,센서타워 자료를 쓴 씨티 추정치 재인용. 만 단위 반올림
+users,월평균 하루 이용자,뮤즈,ww,2026년 12월(집계 중),2026-12-26,9170000,명,씨티,https://exame.com/inteligencia-artificial/muse-meta-usuarios-diarios-citi/,센서타워 자료를 쓴 씨티 추정치 재인용. 만 단위 반올림. 월중 평균이며 집계 마지막 날이 보도되지 않아 기준일은 기사 게재일
+users,1인당 하루 사용시간,뮤즈,us,2026년 12월(집계 중),2026-12-26,16,분,씨티,https://allaboutmuse.com/news/muse-statistics/,재인용. 분 단위 반올림. 집계 마지막 날이 보도되지 않아 기준일은 페이지 갱신일
+users,설치 7일 뒤 재방문율,뮤즈,us,11월 설치자,2026-11-30,41,%,씨티,https://allaboutmuse.com/news/muse-statistics/,재인용. '일주일 뒤에도 쓰는 비율'로 보도된 값
